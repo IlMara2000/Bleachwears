@@ -153,124 +153,6 @@ button:disabled {
   transition: transform 180ms var(--ease), box-shadow 180ms var(--ease), background 180ms var(--ease);
 }
 
-.social-card {
-  min-height: 300px;
-  display: flex;
-  grid-column: span 4;
-  grid-row: span 1;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2rem;
-}
-
-.availability-pill {
-  flex: 0 0 auto;
-  padding: 0.42rem 0.62rem;
-}
-
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 1.8rem;
-}
-
-.social-grid button {
-  min-height: 88px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 0.7rem;
-  padding: 1rem;
-  text-align: left;
-  transition: transform 180ms var(--ease), background 180ms var(--ease), box-shadow 180ms var(--ease);
-}
-
-.social-grid button > span:first-child {
-  display: grid;
-  gap: 0.25rem;
-}
-
-.social-grid small {
-  color: var(--muted);
-}
-
-.social-grid button > span:last-child {
-  color: var(--muted);
-}
-
-.lab-teaser-card {
-  position: relative;
-  min-height: 204px;
-  display: grid;
-  grid-column: span 4;
-  grid-row: span 1;
-  align-content: space-between;
-  overflow: hidden;
-  padding: 1.8rem;
-  text-align: left;
-  transition: transform 180ms var(--ease), box-shadow 180ms var(--ease);
-}
-
-.lab-teaser-card > strong {
-  max-width: 310px;
-  margin-top: 1rem;
-  font-size: clamp(1.7rem, 2.6vw, 2.45rem);
-  font-weight: 590;
-  letter-spacing: -0.05em;
-  line-height: 1.02;
-}
-
-.lab-mini-grid {
-  position: absolute;
-  right: 2rem;
-  bottom: 1.6rem;
-  width: 90px;
-  height: 90px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 5px;
-  border-radius: 22px;
-  padding: 7px;
-  background: rgb(255 255 255 / 34%);
-}
-
-.lab-mini-grid i:nth-child(2),
-.lab-mini-grid i:nth-child(3) {
-  background: rgb(255 255 255 / 56%);
-}
-
-.round-arrow {
-  width: 42px;
-  height: 42px;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  font-size: 1rem;
-}
-
-.lab-teaser-card .round-arrow {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-}
-
-.drop-preview-card {
-  min-height: 385px;
-  grid-column: span 6;
-  padding: 2rem;
-}
-
-.source-pill {
-  width: fit-content;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.68rem;
-  background: var(--surface-soft);
-  color: var(--muted);
-}
-
 .soft-button {
   display: inline-flex;
   align-items: center;
@@ -1268,7 +1150,7 @@ button:disabled {
 }
 
 .review-total span {
-  color: var(--ink-soft);
+  color: var(--ivory-muted);
   font-size: 0.72rem;
 }
 
@@ -2735,7 +2617,7 @@ a:hover {
   max-width: 550px;
   margin: 0;
   font-size: 0.84rem;
-  line-height: 1.5;
+  line-line-height: 1.5;
 }
 
 .footer-card > div:last-child {
@@ -2797,11 +2679,11 @@ a:hover {
   padding-bottom: 1.2rem;
 }
 
-.cart-header h2 {
+-cart-header h2 {
   margin: 0.35rem 0 0;
 }
 
-.cart-header > button {
+cart-header > button {
   width: 44px;
   height: 44px;
   font-size: 1.4rem;
@@ -2849,16 +2731,16 @@ a:hover {
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 0.75rem;
-  background: var(--ink-950);
+  background: var(--canvas);
 }
 
-.cart-items li > div {
+-cart-items li > div {
   min-width: 0;
   display: grid;
   gap: 0.2rem;
 }
 
-.cart-items strong {
+cart-items strong {
   overflow: hidden;
   font-size: 0.8rem;
   font-weight: 640;
@@ -2866,7 +2748,7 @@ a:hover {
   white-space: nowrap;
 }
 
-.cart-items small {
+cart-items small {
   display: -webkit-box;
   overflow: hidden;
   color: var(--muted);
@@ -2876,16 +2758,16 @@ a:hover {
   -webkit-line-clamp: 2;
 }
 
-.cart-items b {
+cart-items b {
   font-weight: 630;
 }
 
-.cart-items li > button {
+-cart-items li > button {
   width: 44px;
   height: 44px;
 }
 
-.cart-total {
+cart-total {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2894,23 +2776,23 @@ a:hover {
   padding: 1rem;
 }
 
-.cart-total span {
+cart-total span {
   color: var(--muted);
   font-size: 0.75rem;
 }
 
-.cart-total strong {
+cart-total strong {
   font-size: 1.55rem;
 }
 
-.cart-helper {
+cart-helper {
   margin: 0.7rem 0 0;
   color: var(--muted);
   line-height: 1.4;
   text-align: center;
 }
 
-.toast-pill {
+toast-pill {
   position: fixed;
   z-index: 300;
   left: 50%;
@@ -2923,7 +2805,7 @@ a:hover {
   transition: opacity 180ms var(--ease), transform 180ms var(--ease);
 }
 
-.toast-pill.is-visible {
+toast-pill.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
 }
