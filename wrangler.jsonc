@@ -12,7 +12,7 @@
     {
       "binding": "DB",
       "database_name": "bleachwears",
-      "database_id": "3304ee3a-300a-4046-9e71-0f7a45bc5b04",
+      "database_id": "f1adec1a-48ac-4529-b1bb-82a6c778d6f1",
       "migrations_dir": "migrations"
     }
   ],
