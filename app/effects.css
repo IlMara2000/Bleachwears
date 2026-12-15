@@ -96,6 +96,25 @@
   box-shadow: var(--clay-cast), var(--clay-puff), 7px 7px 0 var(--ink);
 }
 
+/* Il piè di pagina diventa chiaro come le altre superfici di argilla:
+   il testo di globals.css è crema, quindi qui torna inchiostro. */
+.footer-card {
+  color: var(--ink);
+}
+
+.footer-card > p {
+  color: var(--muted);
+}
+
+.footer-card > div:nth-of-type(2) span {
+  color: var(--muted);
+}
+
+.footer-card > div:nth-of-type(2) button {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
 /* La scheda prodotto conserva l'ombra rossa: è il suo segno. */
 .product-sheet {
   border-radius: var(--clay-radius-lg);

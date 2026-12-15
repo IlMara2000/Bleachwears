@@ -1344,7 +1344,7 @@ button:disabled {
   line-height: 1.5;
 }
 
-.footer-card > div:last-child {
+.footer-card > div:nth-of-type(2) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1353,7 +1353,7 @@ button:disabled {
   font-size: 0.7rem;
 }
 
-.footer-card > div:last-child button {
+.footer-card > div:nth-of-type(2) button {
   min-height: 44px;
   padding: 0.55rem 0.75rem;
 }
@@ -2466,7 +2466,7 @@ strong {
   color: rgb(252 247 236 / 72%);
 }
 
-.footer-card > div:last-child span {
+.footer-card > div:nth-of-type(2) span {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.06em;
@@ -2474,7 +2474,7 @@ strong {
   color: rgb(252 247 236 / 62%);
 }
 
-.footer-card > div:last-child button {
+.footer-card > div:nth-of-type(2) button {
   border: 2px solid var(--surface);
   border-radius: 0;
   background: transparent;
@@ -2486,7 +2486,7 @@ strong {
   text-transform: uppercase;
 }
 
-.footer-card > div:last-child button:hover {
+.footer-card > div:nth-of-type(2) button:hover {
   border-color: var(--ink);
   background: var(--acid);
   color: var(--ink);
@@ -2898,7 +2898,7 @@ strong {
     grid-row: auto;
   }
 
-  .footer-card > div:last-child {
+  .footer-card > div:nth-of-type(2) {
     align-items: flex-start;
     justify-content: space-between;
   }
