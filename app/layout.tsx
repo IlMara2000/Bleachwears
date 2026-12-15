@@ -1,32 +1,26 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces } from "next/font/google";
-import { Inter } from "next/font/google";
+import { Big_Shoulders } from "next/font/google";
 import "./globals.css";
 /* Clay + glass: strato successivo, così può alzare i componenti senza riscriverli. */
 import "./effects.css";
 import { SITE_URL } from "@/lib/seo";
 
-const displayFont = Fraunces({
+const displayFont = Big_Shoulders({
   subsets: ["latin"],
   weight: "variable",
   variable: "--font-display-loaded",
   display: "swap",
-  fallback: ["Georgia", "serif"],
+  fallback: ["Arial Narrow", "Impact", "sans-serif"],
 });
 
-const textFont = Inter({
-  subsets: ["latin"],
-  weight: "variable",
-  variable: "--font-sans-loaded",
-  display: "swap",
-  fallback: ["system-ui", "-apple-system", "sans-serif"],
-});
+const title = "Bleachwears — Custom streetwear";
+const description =
+  "Drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Bleachwears — Custom streetwear",
-  description:
-    "Drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.",
+  title,
+  description,
   applicationName: "Bleachwears",
   manifest: "/manifest.webmanifest",
   icons: {
@@ -42,9 +36,8 @@ export const metadata: Metadata = {
     title: "Bleachwears",
   },
   openGraph: {
-    title: "Bleachwears — Custom streetwear",
-    description:
-      "Drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.",
+    title,
+    description,
     type: "website",
     locale: "it_IT",
     siteName: "Bleachwears",
@@ -53,8 +46,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bleachwears — Custom streetwear",
-    description: "Drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.",
+    title,
+    description,
     images: ["/og.png"],
   },
   other: {
@@ -73,7 +66,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="it" className={displayFont.variable}>
-      <body className={textFont.variable}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }
