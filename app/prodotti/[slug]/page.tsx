@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { CSSProperties } from "react";
 import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { fallbackProducts, money } from "@/lib/shop/catalog";
 import { productPath, productSlug, productStructuredData } from "@/lib/shop/structured-data";
+import { Icon } from "@/app/ui/Icon";
 
 type Params = { slug: string };
 
@@ -14,6 +17,11 @@ type Params = { slug: string };
  * poteva mostrare prezzo e disponibilità nei risultati, perché i dati
  * strutturati non avevano un posto dove puntare. Il prezzo viene dal catalogo
  * che il checkout usa per fatturare — mai da un valore scritto qui.
+ *
+ * La pagina è un documento statico, ma usa gli stessi pezzi del negozio:
+ * barra in vetro, scheda del pezzo (stesse classi di ProductSheet) e piè di
+ * pagina, così chi arriva da un motore di ricerca trova lo stesso sito.
+ * Le taglie e il carrello restano nel negozio: qui il pulsante porta là.
  */
 function findProduct(slug: string) {
   return fallbackProducts.find((product) => productSlug(product) === slug) ?? null;
@@ -50,73 +58,122 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
   if (!product) notFound();
 
+  const position = fallbackProducts.findIndex((item) => item.id === product.id) + 1;
+  const scarce = /limitata|1 disponibile/i.test(product.status);
   /* `<` escapato: un nome non deve poter chiudere il tag che lo dichiara. */
   const jsonLd = JSON.stringify(productStructuredData(product)).replace(/</g, "\\u003c");
 
   return (
-    <main className="mx-auto max-w-4xl px-5 py-14 md:py-20">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+    <div className="site-root">
+      <div className="page-layer">
+        <header className="topbar">
+          <Link href="/" className="brand-button" aria-label="Bleachwears, vai alla home">
+            <Image className="brand-mark" src="/logo.png" alt="" width={34} height={34} priority />
+            <span>bleachwears</span>
+          </Link>
 
-      <p className="text-[0.7rem] uppercase tracking-[0.25em] text-neutral-500">
-        <Link href="/" className="underline-offset-4 hover:underline">
-          Bleachwears
-        </Link>{" "}
-        · Catalogo
-      </p>
+          <nav className="primary-nav" aria-label="Navigazione principale">
+            <Link href="/#shop" className="is-current" aria-current="page">Drop</Link>
+            <Link href="/#lab">Custom Lab</Link>
+          </nav>
 
-      <div className="mt-8 grid gap-10 md:grid-cols-2 md:items-start">
-        <div className="overflow-hidden rounded-lg bg-neutral-900">
-          {product.image ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={product.image} alt={`${product.name} — ${product.kind}`} className="h-full w-full object-cover" />
-          ) : null}
-        </div>
+          <Link href="/#shop" className="bag-button">Negozio</Link>
+        </header>
 
-        <div>
-          <h1 className="text-3xl font-semibold leading-tight md:text-4xl">{product.name}</h1>
-          <p className="mt-2 text-neutral-600">{product.kind}</p>
+        <nav className="mobile-dock" aria-label="Navigazione mobile">
+          <Link href="/">
+            <span aria-hidden="true"><Icon name="home" size={18} /></span>
+            Home
+          </Link>
+          <Link href="/#shop" className="is-current" aria-current="page">
+            <span aria-hidden="true"><Icon name="grid" size={18} /></span>
+            Drop
+          </Link>
+          <Link href="/#lab">
+            <span aria-hidden="true"><Icon name="plus" size={18} /></span>
+            Lab
+          </Link>
+          <Link href="/bwslab">Pressa</Link>
+        </nav>
 
-          <p className="mt-6 text-2xl font-semibold">{money(product.price)}</p>
-          <p className="mt-1 text-sm text-neutral-600">{product.status}</p>
+        <main id="main-content" className="site-main product-page">
+          <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-          <dl className="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 text-sm">
-            <div className="flex justify-between gap-6 py-3">
-              <dt className="text-neutral-500">Tecnica</dt>
-              <dd className="text-right">{product.technique ?? "Dipinto a mano"}</dd>
-            </div>
-            <div className="flex justify-between gap-6 py-3">
-              <dt className="text-neutral-500">Codice</dt>
-              <dd className="text-right">{product.id}</dd>
-            </div>
-            <div className="flex justify-between gap-6 py-3">
-              <dt className="text-neutral-500">Categoria</dt>
-              <dd className="text-right">
-                {product.category === "tee" ? "T-shirt" : product.category === "hoodie" ? "Felpa" : "Pezzo unico"}
-              </dd>
-            </div>
-          </dl>
+          <div className="screen">
+            <article className="product-sheet" aria-labelledby="product-title">
+              <div
+                className="sheet-photo"
+                style={{ "--product-color": product.color, "--product-reaction": product.reaction } as CSSProperties}
+              >
+                {product.image ? (
+                  <Image
+                    src={product.image}
+                    alt={`${product.name}, ${product.kind}`}
+                    fill
+                    sizes="(max-width: 1080px) 92vw, 46vw"
+                    priority
+                  />
+                ) : (
+                  <span className="sheet-photo-plate" aria-hidden="true" />
+                )}
+                <span className="piece-index" aria-hidden="true">{String(position).padStart(2, "0")}</span>
+                <span className="craft-pill">Fatto a mano</span>
+              </div>
 
-          <p className="mt-6 text-sm leading-relaxed text-neutral-600">
-            Ogni capo è dipinto a mano, uno alla volta: quello che arriva è il tuo esemplare, non una stampa di serie.
-            Le taglie e il pagamento si scelgono nel negozio.
-          </p>
+              <div className="sheet-copy">
+                <span className="section-kicker">Scheda pezzo · Drop 01 / 2026</span>
+                <div className="sheet-title-row">
+                  <h1 id="product-title">{product.name}</h1>
+                  <span className="sheet-price">{money(product.price)}</span>
+                </div>
+                <p className="sheet-lead">
+                  {product.kind} dipinto a mano con acrilico. Parte da un disegno e finisce diverso da ogni altro:
+                  nessuna stampa, nessun reprint, nessuna copia identica.
+                </p>
 
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Link
-              href="/#shop-title"
-              className="rounded-full bg-neutral-900 px-5 py-3 text-sm font-medium text-white hover:bg-neutral-700"
-            >
-              Scegli la taglia nel negozio
-            </Link>
-            <Link
-              href="/bwslab"
-              className="rounded-full border border-neutral-300 px-5 py-3 text-sm font-medium hover:border-neutral-900"
-            >
-              Vedilo nella pressa
-            </Link>
+                <dl className="sheet-specs">
+                  <div><dt>Codice</dt><dd>{product.id}</dd></div>
+                  <div><dt>Tecnica</dt><dd>{product.technique ?? "Acrilico a mano"}</dd></div>
+                  <div><dt>Lavorazione</dt><dd>7–14 giorni</dd></div>
+                  <div><dt>Disponibilità</dt><dd className={scarce ? "is-scarce" : undefined}>{product.status}</dd></div>
+                </dl>
+
+                <Link href="/#shop" className="sheet-cta">
+                  <span>Scegli la taglia nel negozio</span>
+                  <span className="card-action-arrow" aria-hidden="true"><Icon name="arrowRight" size={18} /></span>
+                </Link>
+                <Link href="/bwslab" className="product-page-press">
+                  Vedilo nella pressa <Icon name="arrowRight" size={14} />
+                </Link>
+
+                <div className="sheet-foot">
+                  <span className="ticket-bars" aria-hidden="true">
+                    {Array.from({ length: 28 }).map((_, index) => <span key={index} />)}
+                  </span>
+                  <p>Spedizione tracciata · Reso entro 14 giorni sui capi non personalizzati</p>
+                </div>
+              </div>
+            </article>
           </div>
-        </div>
+        </main>
+
+        <footer className="footer-card">
+          <div>
+            <Image className="brand-mark" src="/logo.png" alt="" width={34} height={34} />
+            <strong>bleachwears</strong>
+          </div>
+          <p>Coloriamo togliendo colore. Ogni capo passa dalle nostre mani e diventa irripetibile.</p>
+          <div>
+            <span>Fatto a mano in Italia · © 2026</span>
+            <a href="#main-content">Torna su ↑</a>
+          </div>
+          <nav className="footer-legal" aria-label="Informazioni legali">
+            <Link href="/legale/termini">Termini di vendita</Link>
+            <Link href="/legale/spedizioni-e-resi">Spedizioni e resi</Link>
+            <Link href="/legale/privacy">Privacy</Link>
+          </nav>
+        </footer>
       </div>
-    </main>
+    </div>
   );
 }

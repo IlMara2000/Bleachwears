@@ -6986,3 +6986,142 @@ p {
     animation: none;
   }
 }
+
+/* ============================================================
+   PAGINA PRODOTTO · /prodotti/[slug]
+   Un documento a sé, con gli stessi pezzi del negozio: barra in
+   vetro, scheda del pezzo in argilla e piè di pagina chiaro.
+   Qui la scheda è nel flusso della pagina, non in un modale.
+   ============================================================ */
+
+.product-page .product-sheet {
+  margin: 0 auto;
+  max-height: none;
+  overflow: visible;
+  animation: none;
+}
+
+.sheet-title-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+a.brand-button,
+a.bag-button,
+a.sheet-cta {
+  text-decoration: none;
+}
+
+.primary-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 2px solid transparent;
+  padding: 0.55rem 0.85rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    color 180ms var(--ease),
+    background 180ms var(--ease),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.primary-nav a:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--acid-soft);
+}
+
+.primary-nav a.is-current {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--acid);
+  box-shadow: 3px 3px 0 var(--hot);
+}
+
+.product-page-press {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.product-page-press:hover {
+  color: var(--hot);
+}
+
+.footer-card > div:nth-of-type(2) a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.footer-card > div:nth-of-type(2) a:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.mobile-dock a {
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  gap: 0.12rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.mobile-dock a > span {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.mobile-dock a.is-current {
+  border-color: var(--ink);
+  background: var(--acid);
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .product-page .product-sheet {
+    max-height: none;
+  }
+}
