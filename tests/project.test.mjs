@@ -72,6 +72,14 @@ test("ships the comic-ink identity, installable assets and a safe Supabase catal
   ]);
 });
 
+test("the checkout hint follows the catalogue threshold instead of a literal", async () => {
+  const checkoutView = await readFile(new URL("app/CheckoutView.tsx", root), "utf8");
+
+  assert.match(checkoutView, /freeShippingGap/);
+  assert.doesNotMatch(checkoutView, /subtotal\s*<\s*120/);
+  assert.doesNotMatch(checkoutView, /120\s*-\s*subtotal/);
+});
+
 test("prices orders on the server and keeps the orders table private", async () => {
   const [catalog, route, store, ordersMigration] = await Promise.all([
     readFile(new URL("lib/shop/catalog.ts", root), "utf8"),
