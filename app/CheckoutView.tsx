@@ -1,8 +1,7 @@
 "use client";
 
-import { FREE_SHIPPING_FROM, freeShippingGap } from "@/lib/shop/catalog";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { SHIPPING_METHODS, computeTotals, money, shippingCost } from "@/lib/shop/catalog";
+import { FREE_SHIPPING_FROM, SHIPPING_METHODS, computeTotals, freeShippingGap, money, shippingCost } from "@/lib/shop/catalog";
 import { SELLER } from "@/lib/shop/business";
 import { Icon } from "./ui/Icon";
 
