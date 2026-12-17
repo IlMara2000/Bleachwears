@@ -65,10 +65,10 @@ test("ships the BLEACHWEAR bleach identity, installable assets and a safe Supaba
   assert.doesNotMatch(styles, /--mint: #a8efcf|halo-burn|#d9ff00/);
 
   await Promise.all([
-    access(new URL("app/icon.svg", root)),
-    access(new URL("app/apple-icon.tsx", root)),
+    access(new URL("logo-bw-square.png", root)),
+    access(new URL("public/favicon.png", root)),
+    access(new URL("public/apple-touch-icon.png", root)),
     access(new URL("app/opengraph-image.tsx", root)),
-    access(new URL("app/pwa-icon/[size]/route.tsx", root)),
   ]);
 });
 
@@ -137,23 +137,18 @@ test("creates and verifies card payments on the server only", async () => {
 });
 
 test("generates icons and the social card with the BLEACHWEAR name and sizes", async () => {
-  const [icon, apple, og, pwa, manifestRaw] = await Promise.all([
-    readFile(new URL("app/icon.svg", root), "utf8"),
-    readFile(new URL("app/apple-icon.tsx", root), "utf8"),
+  const [brandLogo, og, manifestRaw] = await Promise.all([
+    readFile(new URL("app/ui/BrandLogo.tsx", root), "utf8"),
     readFile(new URL("app/opengraph-image.tsx", root), "utf8"),
-    readFile(new URL("app/pwa-icon/[size]/route.tsx", root), "utf8"),
     readFile(new URL("public/manifest.webmanifest", root), "utf8"),
   ]);
 
-  assert.match(icon, /BLEACHWEAR/);
-  assert.match(icon, /#090909/);
-  assert.match(apple, /width: 180, height: 180/);
+  /* Il marchio è la BW arancione vera, non un sigillo tipografico. */
+  assert.match(brandLogo, /logo-bw-square\.png/);
   assert.match(og, /BLEACHWEAR/);
+  assert.match(og, /"logo\.png"/);
   assert.match(og, /width: 1200, height: 630/);
   assert.doesNotMatch(og, /Bleachwears|BLEACHWEARS/);
-  assert.match(pwa, /"192": 192/);
-  assert.match(pwa, /"512": 512/);
-  assert.match(pwa, /maskable: 512/);
 
   /* Le icone dichiarate nel manifest sono quelle generate, con le misure giuste. */
   const manifest = JSON.parse(manifestRaw);
@@ -162,10 +157,9 @@ test("generates icons and the social card with the BLEACHWEAR name and sizes", a
   assert.deepEqual(
     manifest.icons.map((entry) => [entry.src, entry.sizes]),
     [
-      ["/icon.svg", "any"],
-      ["/pwa-icon/192", "192x192"],
-      ["/pwa-icon/512", "512x512"],
-      ["/pwa-icon/maskable", "512x512"],
+      ["/icon-192.png", "192x192"],
+      ["/icon-512.png", "512x512"],
+      ["/icon-512-maskable.png", "512x512"],
     ],
   );
 });

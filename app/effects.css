@@ -17,7 +17,7 @@
   --bw-bone: #f3eee3;
   --bw-bleach: #e7dcc4;
   --bw-ash: #a49e92;
-  --bw-smoke: #6f6c64;
+  --bw-smoke: #8f8b82;
   --bw-line: rgb(243 238 227 / 16%);
   --bw-line-strong: rgb(243 238 227 / 34%);
   --bw-rust: #c47a45;
@@ -2319,4 +2319,134 @@ p {
 
 .drop-ticket .source-pill > span {
   background: var(--bw-rust);
+}
+
+/* ---------- marchio vero + contrasto osso-su-osso ----------
+   Il marchio è la BW arancione (colata sulla B, schizzi sulla W) nel
+   cerchio scuro: asset logo-bw-square.png, componente BrandLogo.
+   Sotto, le regole di globals.css con specificità maggiore che
+   lasciavano testo osso su fondo osso dopo il redesign: prezzi del
+   banco, bacheca, etichetta hero, testata del catalogo, prezzo in
+   scheda, legenda checkout, etichetta Instagram e skip-link. */
+
+.brand-logo {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid var(--bw-line-strong);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #2b2521 0%, #171310 78%);
+}
+
+.brand-logo img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+}
+
+.footer-card .brand-logo {
+  width: 52px;
+  height: 52px;
+}
+
+.legal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.legal-brand .brand-logo {
+  width: 40px;
+  height: 40px;
+}
+
+@media (max-width: 680px) {
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* prezzi "Pronti adesso": targhetta osso, testo nero */
+.shelf-list .shelf-price {
+  border: 1px solid var(--bw-bone);
+  background: var(--bw-bone);
+  color: var(--bw-black);
+  box-shadow: none;
+}
+
+/* bacheca: pannello scuro come il resto, non carta osso */
+.home-board .instagram-card {
+  background:
+    linear-gradient(180deg, rgb(243 238 227 / 3%), transparent 42%),
+    var(--bw-coal);
+  color: var(--bw-bone);
+}
+
+.home-board .instagram-card h2 {
+  color: var(--bw-bone);
+}
+
+.insta-wall .insta-post,
+.insta-reels .insta-reel {
+  background: var(--bw-panel);
+  color: var(--bw-bone);
+}
+
+.insta-kind {
+  background: var(--bw-bone);
+  color: var(--bw-black);
+}
+
+/* etichetta hero sulla foto */
+.poster-plate .sticker.is-tape {
+  border: 1px solid var(--bw-black);
+  background: var(--bw-bone);
+  color: var(--bw-black);
+}
+
+/* testata catalogo "Sul banco" */
+.shop-board .board-head {
+  border: 1px solid var(--bw-line);
+  background: var(--bw-coal);
+  color: var(--bw-bone);
+}
+
+.shop-board .board-head .section-kicker {
+  color: var(--bw-ash);
+}
+
+.shop-board .board-head p {
+  color: var(--bw-ash);
+}
+
+/* prezzo nella scheda prodotto */
+.sheet-title-row .sheet-price {
+  background: transparent;
+  color: var(--bw-bleach);
+}
+
+/* legenda checkout: niente più fondo osso sotto testo osso */
+.checkout-block legend {
+  border: 0;
+  background: transparent;
+  color: var(--bw-bone);
+}
+
+.checkout-block legend span {
+  color: var(--bw-smoke);
+}
+
+/* skip-link a fuoco */
+.skip-link {
+  background: var(--bw-bone);
+  color: var(--bw-black);
+}
+
+/* ticker: le parole in grassetto erano osso sulla striscia osso */
+.ticker-strip .ticker-group b {
+  color: var(--bw-black);
 }

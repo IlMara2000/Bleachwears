@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/app/ui/Icon";
+import { BrandLogo } from "@/app/ui/BrandLogo";
 
 export function LegalShell({
   kicker,
@@ -17,7 +18,7 @@ export function LegalShell({
     <div className="legal-page">
       <header className="legal-top">
         <Link href="/" className="legal-brand">
-          <span className="legal-mark" aria-hidden="true"><i /><i /><i /><i /></span>
+          <BrandLogo />
           BLEACHWEAR
         </Link>
         <Link href="/" className="legal-back">Torna al sito <Icon name="arrowRight" size={16} /></Link>

@@ -17,6 +17,7 @@ import {
   type ProductCategory,
 } from "@/lib/shop/catalog";
 import { CheckoutView, type CheckoutItem } from "./CheckoutView";
+import { BrandLogo } from "./ui/BrandLogo";
 import { ProductSheet } from "./ProductSheet";
 import { Icon } from "./ui/Icon";
 
@@ -472,7 +473,7 @@ export function BleachwearsApp() {
         </a>
         <header className="topbar">
           <button className="brand-button" type="button" onClick={() => navigate("links")} aria-label="BLEACHWEAR, vai alla home">
-            <span className="brand-sigil" aria-hidden="true">B<i /></span>
+            <BrandLogo />
             <span>BLEACHWEAR</span>
           </button>
 
@@ -909,7 +910,7 @@ export function BleachwearsApp() {
         </main>
 
         <footer className="footer-card">
-          <div><span className="brand-sigil" aria-hidden="true">B<i /></span><strong>BLEACHWEAR</strong></div>
+          <div><BrandLogo /><strong>BLEACHWEAR</strong></div>
           <p>Coloriamo togliendo colore. Ogni capo passa dalle nostre mani e diventa irripetibile.</p>
           <div><span>Fatto a mano in Italia · © 2026</span><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Torna su ↑</button></div>
           <nav className="footer-legal" aria-label="Informazioni legali">

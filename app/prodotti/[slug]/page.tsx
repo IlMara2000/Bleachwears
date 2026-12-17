@@ -7,6 +7,7 @@ import { SITE_URL, absoluteUrl } from "@/lib/seo";
 import { fallbackProducts, money } from "@/lib/shop/catalog";
 import { productPath, productSlug, productStructuredData } from "@/lib/shop/structured-data";
 import { Icon } from "@/app/ui/Icon";
+import { BrandLogo } from "@/app/ui/BrandLogo";
 
 type Params = { slug: string };
 
@@ -68,7 +69,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <div className="page-layer">
         <header className="topbar">
           <Link href="/" className="brand-button" aria-label="BLEACHWEAR, vai alla home">
-            <span className="brand-sigil" aria-hidden="true">B<i /></span>
+            <BrandLogo />
             <span>BLEACHWEAR</span>
           </Link>
 
@@ -159,7 +160,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
         <footer className="footer-card">
           <div>
-            <span className="brand-sigil" aria-hidden="true">B<i /></span>
+            <BrandLogo />
             <strong>BLEACHWEAR</strong>
           </div>
           <p>Coloriamo togliendo colore. Ogni capo passa dalle nostre mani e diventa irripetibile.</p>
