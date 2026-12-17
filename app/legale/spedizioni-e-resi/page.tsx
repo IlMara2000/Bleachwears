@@ -4,7 +4,7 @@ import { SELLER } from "@/lib/shop/business";
 import { socialMetadata } from "@/lib/seo";
 import { LegalShell } from "../LegalShell";
 
-const title = "Spedizioni e resi — Bleachwears";
+const title = "Spedizioni e resi — BLEACHWEAR";
 const description =
   "Tempi di lavorazione, tariffe di spedizione in Italia, tracciamento, ritiro a mano e come funziona il reso.";
 

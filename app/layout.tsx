@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Big_Shoulders } from "next/font/google";
+import { Archivo, Big_Shoulders } from "next/font/google";
 import "./globals.css";
-/* Clay + glass: strato successivo, così può alzare i componenti senza riscriverli. */
+/* BLEACHWEAR premium: strato finale, nero candeggio e osso su tutto il sito. */
 import "./effects.css";
 import { SITE_URL } from "@/lib/seo";
 
@@ -13,42 +13,47 @@ const displayFont = Big_Shoulders({
   fallback: ["Arial Narrow", "Impact", "sans-serif"],
 });
 
-const title = "Bleachwears — Custom streetwear";
+const bodyFont = Archivo({
+  subsets: ["latin"],
+  weight: "variable",
+  variable: "--font-body-loaded",
+  display: "swap",
+  fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
+});
+
+const title = "BLEACHWEAR — Custom streetwear";
 const description =
-  "Drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.";
+  "BLEACHWEAR: drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title,
   description,
-  applicationName: "Bleachwears",
+  applicationName: "BLEACHWEAR",
   manifest: "/manifest.webmanifest",
   icons: {
-    icon: [
-      { url: "/favicon.png", type: "image/png", sizes: "64x64" },
-      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
-    ],
-    apple: [{ url: "/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
+    icon: [{ url: "/icon.svg", type: "image/svg+xml", sizes: "any" }],
+    apple: [{ url: "/apple-icon", type: "image/png", sizes: "180x180" }],
   },
   appleWebApp: {
     capable: true,
-    statusBarStyle: "default",
-    title: "Bleachwears",
+    statusBarStyle: "black-translucent",
+    title: "BLEACHWEAR",
   },
   openGraph: {
     title,
     description,
     type: "website",
     locale: "it_IT",
-    siteName: "Bleachwears",
+    siteName: "BLEACHWEAR",
     url: "/",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Bleachwears — Custom streetwear" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BLEACHWEAR — Custom streetwear" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/og.png"],
+    images: ["/opengraph-image"],
   },
   other: {
     "mobile-web-app-capable": "yes",
@@ -56,8 +61,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#171a1c",
-  colorScheme: "light",
+  themeColor: "#090909",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -65,7 +70,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="it" className={displayFont.variable}>
+    <html lang="it" className={`${displayFont.variable} ${bodyFont.variable}`}>
       <body>{children}</body>
     </html>
   );

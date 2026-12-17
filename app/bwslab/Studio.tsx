@@ -599,7 +599,7 @@ export default function Studio() {
             <span className={styles.micro}>{local ? "1600 px" : (status?.resolution ?? "1K")}</span>
             <span className={styles.micro}>{modelLabel}</span>
             <Link href="/" className={styles.backLink}>
-              <Icon name="arrowLeft" size={14} /> bleachwears
+              <Icon name="arrowLeft" size={14} /> BLEACHWEAR
             </Link>
           </div>
         </header>

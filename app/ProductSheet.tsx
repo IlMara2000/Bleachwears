@@ -98,7 +98,7 @@ export function ProductSheet({
         </div>
 
         <div className="sheet-copy">
-          <span className="section-kicker">Scheda pezzo · Drop 01 / 2026</span>
+          <span className="section-kicker">BLEACHWEAR · Scheda pezzo · Drop 01 / 2026</span>
           <div className="sheet-title-row">
             <h2 id="product-sheet-title">{product.name}</h2>
             <span className="sheet-price">{money(product.price)}</span>

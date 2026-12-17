@@ -1,4 +1,4 @@
-# Guida Gestione Temi Shopify — Bleachwears
+# Guida Gestione Temi Shopify — BLEACHWEAR
 
 ## Accesso all'admin temi
 
@@ -10,7 +10,7 @@ https://TUO-NEGOZIO.myshopify.com/admin/themes
 
 **Percorso menu:**
 1. Login su https://www.shopify.com/login
-2. Seleziona il negozio **Bleachwears**
+2. Seleziona il negozio **BLEACHWEAR**
 3. Sidebar sinistra → **Negozio online** → **Temi**
 
 ---

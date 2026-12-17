@@ -31,10 +31,10 @@ Stato secondo §10: in catalogo restano **cappotto** e **dolcevita**; `pantaloni
 > Cappotto e dolcevita della campagna FW26. Due capi, un abbinamento, disponibilità limitata.
 
 **SEO title** (45):
-Drop FW26: cappotto e dolcevita | Bleachwears
+Drop FW26: cappotto e dolcevita | BLEACHWEAR
 
 **Meta description** (144):
-Il drop FW26 di Bleachwears: cappotto doppiopetto in lana vergine e dolcevita in merino. Disponibilità limitata, spedizione gratuita sopra 120 €.
+Il drop FW26 di BLEACHWEAR: cappotto doppiopetto in lana vergine e dolcevita in merino. Disponibilità limitata, spedizione gratuita sopra 120 €.
 
 ---
 
@@ -44,10 +44,10 @@ Il drop FW26 di Bleachwears: cappotto doppiopetto in lana vergine e dolcevita in
 > Quello che è entrato in catalogo per ultimo. Se lo vedi qui, è appena arrivato.
 
 **SEO title** (26):
-Nuovi arrivi | Bleachwears
+Nuovi arrivi | BLEACHWEAR
 
 **Meta description** (128):
-Gli ultimi capi entrati in catalogo da Bleachwears: felpe e t-shirt con stampe disegnate a mano, più i capi della campagna FW26.
+Gli ultimi capi entrati in catalogo da BLEACHWEAR: felpe e t-shirt con stampe disegnate a mano, più i capi della campagna FW26.
 
 ---
 
@@ -57,10 +57,10 @@ Gli ultimi capi entrati in catalogo da Bleachwears: felpe e t-shirt con stampe d
 > Felpe in cotone pesante, taglio dritto, stampe disegnate a mano in un solo colore su fondo scuro.
 
 **SEO title** (47):
-Felpe con stampe disegnate a mano | Bleachwears
+Felpe con stampe disegnate a mano | BLEACHWEAR
 
 **Meta description** (146):
-Felpe Bleachwears: cotone pesante, taglio dritto, stampe disegnate a mano in un solo colore. Spedizione gratuita sopra 120 €, resi entro 14 giorni.
+Felpe BLEACHWEAR: cotone pesante, taglio dritto, stampe disegnate a mano in un solo colore. Spedizione gratuita sopra 120 €, resi entro 14 giorni.
 
 ---
 
@@ -70,10 +70,10 @@ Felpe Bleachwears: cotone pesante, taglio dritto, stampe disegnate a mano in un 
 > T-shirt in cotone pesante con stampa serigrafata sul davanti. Vestibilità dritta, spalle regolari.
 
 **SEO title** (44):
-T-shirt con stampe serigrafate | Bleachwears
+T-shirt con stampe serigrafate | BLEACHWEAR
 
 **Meta description** (134):
-T-shirt Bleachwears in cotone pesante con stampe serigrafate. Vestibilità dritta, un solo colore su fondo scuro. Resi entro 14 giorni.
+T-shirt BLEACHWEAR in cotone pesante con stampe serigrafate. Vestibilità dritta, un solo colore su fondo scuro. Resi entro 14 giorni.
 
 ---
 
@@ -83,7 +83,7 @@ T-shirt Bleachwears in cotone pesante con stampe serigrafate. Vestibilità dritt
 > Doppiopetto in lana vergine, spalla morbida, lunghezza al ginocchio. Il capo esterno della campagna FW26.
 
 **SEO title** (30):
-Cappotti in lana | Bleachwears
+Cappotti in lana | BLEACHWEAR
 
 **Meta description** (150):
 Cappotto doppiopetto in lana vergine: spalla morbida, due spacchi laterali, sotto il ginocchio. Nero, cammello, grigio ferro. Misure reali in tabella.
@@ -96,10 +96,10 @@ Cappotto doppiopetto in lana vergine: spalla morbida, due spacchi laterali, sott
 > Merino extrafine 12 gauge, coste 2/2. Aderente per scelta, collo alto, zero volume sotto il cappotto.
 
 **SEO title** (43):
-Maglieria in merino extrafine | Bleachwears
+Maglieria in merino extrafine | BLEACHWEAR
 
 **Meta description** (140):
-Maglieria Bleachwears in merino extrafine 12 gauge: dolcevita a coste, vestibilità aderente. Nero, crema, verde oliva. Resi entro 14 giorni.
+Maglieria BLEACHWEAR in merino extrafine 12 gauge: dolcevita a coste, vestibilità aderente. Nero, crema, verde oliva. Resi entro 14 giorni.
 
 ---
 
@@ -109,10 +109,10 @@ Maglieria Bleachwears in merino extrafine 12 gauge: dolcevita a coste, vestibili
 > Pantaloni a vita alta e gamba larga, con piega cucita. Taglio pensato per sneaker o tacco basso.
 
 **SEO title** (40):
-Pantaloni dal taglio largo | Bleachwears
+Pantaloni dal taglio largo | BLEACHWEAR
 
 **Meta description** (127):
-Pantaloni Bleachwears a vita alta e gamba larga, piega frontale cucita. Flanella di lana, misure reali del capo in ogni scheda.
+Pantaloni BLEACHWEAR a vita alta e gamba larga, piega frontale cucita. Flanella di lana, misure reali del capo in ogni scheda.
 
 ---
 
@@ -122,10 +122,10 @@ Pantaloni Bleachwears a vita alta e gamba larga, piega frontale cucita. Flanella
 > Taglie e colori rimasti, senza riassortimento. Quando finiscono, il capo esce dal catalogo.
 
 **SEO title** (43):
-Ultimi pezzi e taglie rimaste | Bleachwears
+Ultimi pezzi e taglie rimaste | BLEACHWEAR
 
 **Meta description** (117):
-Gli ultimi pezzi disponibili: taglie e colori rimasti dei capi Bleachwears. Finiti questi, il capo esce dal catalogo.
+Gli ultimi pezzi disponibili: taglie e colori rimasti dei capi BLEACHWEAR. Finiti questi, il capo esce dal catalogo.
 
 ---
 
@@ -135,10 +135,10 @@ Gli ultimi pezzi disponibili: taglie e colori rimasti dei capi Bleachwears. Fini
 > Tutto il catalogo, in un solo posto.
 
 **SEO title** (26):
-Tutti i capi | Bleachwears
+Tutti i capi | BLEACHWEAR
 
 **Meta description** (131):
-Il catalogo completo di Bleachwears: felpe, t-shirt, cappotti e maglieria. Stampe disegnate a mano, spedizione gratuita sopra 120 €.
+Il catalogo completo di BLEACHWEAR: felpe, t-shirt, cappotti e maglieria. Stampe disegnate a mano, spedizione gratuita sopra 120 €.
 
 ---
 
@@ -146,10 +146,10 @@ Il catalogo completo di Bleachwears: felpe, t-shirt, cappotti e maglieria. Stamp
 
 | Collezione | Description | SEO title |
 |---|---|---|
-| Drop FW26 | The FW26 campaign: coat and rollneck. Two pieces, one look, limited availability. | FW26 drop: coat and rollneck \| Bleachwears |
-| Nuovi arrivi | The latest pieces in the catalog. If it's here, it just landed. | New arrivals \| Bleachwears |
-| Felpe | Heavyweight cotton hoodies, straight cut, single-colour prints drawn by hand on dark ground. | Hand-drawn print hoodies \| Bleachwears |
-| T-shirt | Heavyweight cotton tees with a screen-printed graphic on the front. Straight fit. | Screen-printed tees \| Bleachwears |
+| Drop FW26 | The FW26 campaign: coat and rollneck. Two pieces, one look, limited availability. | FW26 drop: coat and rollneck \| BLEACHWEAR |
+| Nuovi arrivi | The latest pieces in the catalog. If it's here, it just landed. | New arrivals \| BLEACHWEAR |
+| Felpe | Heavyweight cotton hoodies, straight cut, single-colour prints drawn by hand on dark ground. | Hand-drawn print hoodies \| BLEACHWEAR |
+| T-shirt | Heavyweight cotton tees with a screen-printed graphic on the front. Straight fit. | Screen-printed tees \| BLEACHWEAR |
 
 ## Note prima di pubblicare
 

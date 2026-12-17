@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { socialMetadata } from "@/lib/seo";
 import PromptLab from "./PromptLab";
 
-const title = "PROMPT PRESS — Un'immagine, le tue parole | Bleachwears";
+const title = "PROMPT PRESS — Un'immagine, le tue parole | BLEACHWEAR";
 const description =
   "Carica un'immagine, scrivi cosa deve cambiare e scarica il risultato: il modello legge la tua istruzione, non uno stile fisso.";
 

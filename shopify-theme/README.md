@@ -1,4 +1,4 @@
-# Bleachwears — tema Shopify OS 2.0
+# BLEACHWEAR — tema Shopify OS 2.0
 
 Tema Shopify completo con direzione visiva **massimalista**: hero con capi appesi al
 binario, nastro scorrevole, campagna con sfera cromata su fondo elettrico, vetrina

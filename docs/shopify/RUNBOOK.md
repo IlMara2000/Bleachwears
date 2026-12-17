@@ -1,4 +1,4 @@
-# Runbook Shopify — Bleachwears
+# Runbook Shopify — BLEACHWEAR
 
 Versione 1.4 · 11 novembre 2026 · stato: procedura da eseguire in admin (nessuna modifica è stata applicata)
 

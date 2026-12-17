@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Bleachwears",
+    "theme_name": "BLEACHWEAR",
     "theme_version": "1.1.0",
-    "theme_author": "Bleachwears",
+    "theme_author": "BLEACHWEAR",
     "theme_documentation_url": "https://shopify.dev/docs/themes",
     "theme_support_url": "https://shopify.dev/docs/themes"
   },
@@ -11,15 +11,15 @@
     "name": "Colori",
     "settings": [
       { "type": "header", "content": "Base" },
-      { "type": "color", "id": "color_background", "label": "Sfondo", "default": "#f2e7d3" },
-      { "type": "color", "id": "color_paper", "label": "Superfici (card, header)", "default": "#fcf7ec" },
-      { "type": "color", "id": "color_text", "label": "Testo e bordi", "default": "#14171f" },
-      { "type": "color", "id": "color_muted", "label": "Testo secondario", "default": "#5b5c61" },
-      { "type": "color", "id": "color_border", "label": "Bordi sottili", "default": "#14171f" },
+      { "type": "color", "id": "color_background", "label": "Sfondo", "default": "#090909" },
+      { "type": "color", "id": "color_paper", "label": "Superfici (card, header)", "default": "#121210" },
+      { "type": "color", "id": "color_text", "label": "Testo e bordi", "default": "#f3eee3" },
+      { "type": "color", "id": "color_muted", "label": "Testo secondario", "default": "#a49e92" },
+      { "type": "color", "id": "color_border", "label": "Bordi sottili", "default": "#35332e" },
       { "type": "header", "content": "Accenti massimalisti" },
-      { "type": "color", "id": "color_acid", "label": "Accento ambra", "default": "#efb53c" },
-      { "type": "color", "id": "color_hot", "label": "Accento caldo (rosso mattone)", "default": "#c0272d" },
-      { "type": "color", "id": "color_electric", "label": "Accento blu inchiostro", "default": "#1e4c8c" }
+      { "type": "color", "id": "color_acid", "label": "Accento candeggio", "default": "#e7dcc4" },
+      { "type": "color", "id": "color_hot", "label": "Reazione ruggine", "default": "#c47a45" },
+      { "type": "color", "id": "color_electric", "label": "Cenere", "default": "#8f8b82" }
     ]
   },
   {

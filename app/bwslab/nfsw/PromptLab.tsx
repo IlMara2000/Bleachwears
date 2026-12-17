@@ -424,7 +424,7 @@ export default function PromptLab() {
               <Icon name="arrowLeft" size={14} /> Stencil Lab
             </Link>
             <Link href="/" className={styles.backLink}>
-              <Icon name="arrowLeft" size={14} /> Bleachwears
+              <Icon name="arrowLeft" size={14} /> BLEACHWEAR
             </Link>
           </div>
         </header>
@@ -632,7 +632,7 @@ export default function PromptLab() {
 
         <footer className={cx("flex flex-wrap items-center justify-between gap-3 pt-5", styles.hairlineTop)}>
           <span className={styles.micro}>Ultima stampa salvata in questo browser</span>
-          <span className={styles.micro}>Prompt Press · Bleachwears</span>
+          <span className={styles.micro}>Prompt Press · BLEACHWEAR</span>
         </footer>
       </div>
     </div>

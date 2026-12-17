@@ -4,7 +4,7 @@
  * e sede legale sono obbligatori per l'informativa precontrattuale.
  */
 export const SELLER = {
-  brand: "Bleachwears",
+  brand: "BLEACHWEAR",
   legalName: "",
   vat: "",
   address: "",

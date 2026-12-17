@@ -94,7 +94,7 @@ test("does not send anything when the provider is not configured", async () => {
 test("posts the email once, with the key in the header and never in the body", async () => {
   const restore = withEnv({
     RESEND_API_KEY: "re_chiave_di_prova",
-    ORDER_FROM_EMAIL: "Bleachwears <ordini@bleachwears.test>",
+    ORDER_FROM_EMAIL: "BLEACHWEAR <ordini@bleachwears.test>",
     ORDER_REPLY_TO: "ciao@bleachwears.test",
   });
   const realFetch = globalThis.fetch;
@@ -115,7 +115,7 @@ test("posts the email once, with the key in the header and never in the body", a
     assert.equal(request.init.headers.Authorization, "Bearer re_chiave_di_prova");
 
     const body = JSON.parse(request.init.body);
-    assert.equal(body.from, "Bleachwears <ordini@bleachwears.test>");
+    assert.equal(body.from, "BLEACHWEAR <ordini@bleachwears.test>");
     assert.deepEqual(body.to, ["cliente@example.com"]);
     assert.equal(body.reply_to, "ciao@bleachwears.test");
     assert.match(body.subject, /BW-SENT-01/);

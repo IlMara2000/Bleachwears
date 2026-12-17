@@ -18,7 +18,7 @@ export function LegalShell({
       <header className="legal-top">
         <Link href="/" className="legal-brand">
           <span className="legal-mark" aria-hidden="true"><i /><i /><i /><i /></span>
-          bleachwears
+          BLEACHWEAR
         </Link>
         <Link href="/" className="legal-back">Torna al sito <Icon name="arrowRight" size={16} /></Link>
       </header>
@@ -39,7 +39,7 @@ export function LegalShell({
       </main>
 
       <footer className="legal-foot">
-        <span>Fatto a mano in Italia · © 2026 Bleachwears</span>
+        <span>Fatto a mano in Italia · © 2026 BLEACHWEAR</span>
         <Link href="/">bleachwears.vercel.app</Link>
       </footer>
     </div>

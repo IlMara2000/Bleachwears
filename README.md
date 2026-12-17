@@ -1,6 +1,6 @@
-# Bleachwears
+# BLEACHWEAR
 
-Web app bento-grid per Bleachwears: link hub, catalogo drop e configuratore interattivo per t-shirt e felpe personalizzate con candeggina.
+Web app streetwear premium per BLEACHWEAR (nero candeggio, osso, cenere): link hub, catalogo drop e configuratore interattivo per t-shirt e felpe personalizzate con candeggina. Il nome visibile è BLEACHWEAR al singolare ovunque; dominio, repository e package restano tecnicamente `bleachwears`.
 
 ## Stack
 
@@ -58,28 +58,11 @@ Togliere una chiave dall'index non la cancella dalla storia del repository: se �
 
 ## Marchio e icone
 
-Il marchio vive in un solo sorgente vettoriale, `logo-bw-square.svg`: da lì si rigenerano favicon, icone dell'app e logo dell'header. Il generatore usa `sharp` (già tra le dipendenze) e non richiede argomenti.
+Il nome visibile è **BLEACHWEAR** al singolare: titolo, header/footer, metadata SEO/OG, manifest, email e testi. Dominio (`bleachwears.vercel.app`), repository e nome package restano `bleachwears` perché sono identificativi tecnici.
 
-```bash
-node scripts/genera-icone.mjs
-```
+Il marchio visibile è tipografico: sigillo B in osso su nero candeggio e wordmark BLEACHWEAR in Big Shoulders. Le icone e la card social nascono dal codice, senza PNG da rigenerare a mano: `app/icon.svg` (favicon), `app/apple-icon.tsx` (180×180), `app/pwa-icon/[size]/route.tsx` (192, 512 e maskable per il manifest) e `app/opengraph-image.tsx` (card social 1200×630). I vecchi PNG in `public/` non sono più referenziati dal sito.
 
-Scrive in `public/`: `logo.png` (512, per header, footer e carrello), `favicon.png` (64), `icon-192.png`, `icon-512.png`, `icon-512-maskable.png` e `apple-touch-icon.png` (180). Le icone restano trasparenti; maskable e apple-touch sono su fondo pieno perché iOS e Android non gestiscono l'alpha in quei casi.
-
-Come funziona il ritaglio: i grigi scuri dello sfondo diventano trasparenti e i marroni del contorno restano, così i controfendi delle lettere sono buchi veri e non macchie scure. Se il marchio cambia forma, si ritoccano `--lum` e `--spread`.
-
-Opzioni utili:
-
-```bash
-node scripts/genera-icone.mjs --margin 0.005 --logo-margin 0.02   # margine icone e margine del logo dell'header
-node scripts/genera-icone.mjs --out /tmp/prova                     # scrive altrove, utile per confronti
-node scripts/genera-icone.mjs --bg "#171a1c"                       # colore di fondo delle icone opache
-node scripts/genera-icone.mjs --with-og                            # aggiunge la card social
-```
-
-La card social (`public/og.png`, 1200×630) nasce dallo stesso script con `--with-og`: marchio a 300px su fondo `#171a1c`, etichetta del drop in `#f08a45`, wordmark in `#f5edde`, tagline e URL in `#cfc7ba` e `#8d867a`. Il marchio resta nell'inquadratura originale del sorgente, quindi la card non va ricomposta a mano. Senza `--out` anche lei finisce in `public/`.
-
-Dopo una rigenerazione conviene ricontrollare `git status`: con i valori predefiniti i file devono uscire identici a quelli committati.
+Lo script storico `scripts/genera-icone.mjs` resta per rigenerare il vecchio set dal sorgente `logo-bw-square.svg`, con la palette aggiornata (fondo `#090909`, wordmark BLEACHWEAR in osso).
 
 ## Pressa (Stencil Lab)
 
@@ -149,7 +132,7 @@ L'invio è una chiamata HTTP al provider transazionale (`POST /emails` con la ch
 
 ```bash
 RESEND_API_KEY=re_...
-ORDER_FROM_EMAIL=Bleachwears <ordini@tuodominio.it>
+ORDER_FROM_EMAIL=BLEACHWEAR <ordini@tuodominio.it>
 ORDER_REPLY_TO=ciao@tuodominio.it   # opzionale
 ```
 

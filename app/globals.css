@@ -1546,41 +1546,40 @@ button:disabled {
 }
 
 /* ============================================================
-   MAXIMALISM — strato che sovrascrive la base bento pastello.
-   Carta + inchiostro, tre accenti acidi, bordi spessi, ombre dure,
-   collage tipografico. Inserito prima delle media query: il
-   responsive esistente resta valido (correzioni mobile in fondo).
+   BLEACHWEAR — nero candeggio, osso, cenere. La struttura bento
+   resta, la pelle è streetwear premium: niente giallo/rosa/blu
+   a caso, l'unico caldo è la reazione della candeggina sul nero.
    ============================================================ */
 
 :root {
-  --canvas: #f2e7d3;
-  --surface: #fcf7ec;
-  --surface-soft: #f4e8d4;
-  --surface-deep: #e8d9bf;
-  --ink: #14171f;
-  --ink-soft: #222836;
-  --muted: #5b5c61;
-  --line: #14171f;
+  --canvas: #090909;
+  --surface: #121210;
+  --surface-soft: #1a1a17;
+  --surface-deep: #23221e;
+  --ink: #f3eee3;
+  --ink-soft: #d8d2c4;
+  --muted: #a49e92;
+  --line: #35332e;
 
-  --acid: #efb53c;
-  --acid-soft: #fbedc6;
-  --hot: #c0272d;
-  --electric: #1e4c8c;
-  --cyan: #215e63;
+  --acid: #e7dcc4;
+  --acid-soft: #26241f;
+  --hot: #c47a45;
+  --electric: #8f8b82;
+  --cyan: #6f6c64;
 
   --mint: var(--acid);
   --lavender: var(--electric);
-  --lavender-soft: #dce6f5;
+  --lavender-soft: #1d1c19;
 
-  --shadow-soft: 7px 7px 0 var(--ink);
-  --radius-card: 6px;
-  --radius-control: 4px;
+  --shadow-soft: 0 24px 48px -28px rgb(0 0 0 / 80%);
+  --radius-card: 3px;
+  --radius-control: 2px;
 
   --font-display: var(--font-display-loaded), "Arial Narrow", "Helvetica Neue", Impact, sans-serif;
   --font-mono: "SF Mono", ui-monospace, Menlo, "Courier New", monospace;
-  --white: #fcf7ec;
+  --white: #f3eee3;
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --font-sans: "Avenir Next", Avenir, "SF Pro Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: var(--font-body-loaded), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 body {
@@ -1593,20 +1592,20 @@ body {
 }
 
 ::selection {
-  background: var(--hot);
-  color: var(--surface);
+  background: var(--ink);
+  color: #090909;
 }
 
 :focus-visible {
-  outline: 3px solid var(--electric);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
 .site-root {
   background:
-    radial-gradient(circle at 4% -4%, rgb(239 181 60 / 45%), transparent 24rem),
-    radial-gradient(circle at 98% 12%, rgb(109 58 150 / 26%), transparent 22rem),
-    radial-gradient(circle at 60% 100%, rgb(30 76 140 / 16%), transparent 30rem),
+    radial-gradient(circle at 4% -4%, rgb(231 220 196 / 10%), transparent 24rem),
+    radial-gradient(circle at 98% 12%, rgb(243 238 227 / 6%), transparent 22rem),
+    radial-gradient(circle at 60% 100%, rgb(196 122 69 / 7%), transparent 30rem),
     var(--canvas);
 }
 
@@ -2020,12 +2019,12 @@ strong {
   border: 2px solid var(--ink);
   border-radius: 4px;
   background:
-    repeating-linear-gradient(45deg, #f2e8d2 0 14px, #ece0c6 14px 28px);
+    repeating-linear-gradient(45deg, #1a1a17 0 14px, #121210 14px 28px);
 }
 
 .catalog-card:last-child:nth-child(3n) .product-stage {
   background:
-    repeating-linear-gradient(-45deg, #e7e1ff 0 16px, #ded8ff 16px 32px);
+    repeating-linear-gradient(-45deg, #201f1b 0 16px, #141311 16px 32px);
 }
 
 .craft-pill {
@@ -2129,7 +2128,7 @@ strong {
   border-radius: 4px;
   background:
     radial-gradient(circle at 50% 46%, color-mix(in srgb, var(--reaction-color) 34%, transparent), transparent 66%),
-    repeating-linear-gradient(45deg, #f2e8d2 0 16px, #ece0c6 16px 32px);
+    repeating-linear-gradient(45deg, #1a1a17 0 16px, #121210 16px 32px);
 }
 
 .preview-summary {
@@ -3550,8 +3549,8 @@ p {
    ============================================================ */
 
 :root {
-  --asphalt: #0e1013;
-  --paper: #f5edde;
+  --asphalt: #090909;
+  --paper: #f3eee3;
 }
 
 /* ---------- ticker ---------- */

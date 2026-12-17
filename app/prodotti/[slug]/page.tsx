@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const product = findProduct(slug);
   if (!product) return {};
 
-  const title = `${product.name} — ${product.kind}`;
+  const title = `${product.name} — ${product.kind} | BLEACHWEAR`;
   const description = `${product.name}, ${product.kind.toLowerCase()} dipinta a mano. ${product.technique ?? ""} ${product.status}. ${money(product.price)}, spedizione dall'Italia.`.trim();
 
   return {
@@ -67,9 +67,9 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
     <div className="site-root">
       <div className="page-layer">
         <header className="topbar">
-          <Link href="/" className="brand-button" aria-label="Bleachwears, vai alla home">
-            <Image className="brand-mark" src="/logo.png" alt="" width={34} height={34} priority />
-            <span>bleachwears</span>
+          <Link href="/" className="brand-button" aria-label="BLEACHWEAR, vai alla home">
+            <span className="brand-sigil" aria-hidden="true">B<i /></span>
+            <span>BLEACHWEAR</span>
           </Link>
 
           <nav className="primary-nav" aria-label="Navigazione principale">
@@ -121,7 +121,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
               </div>
 
               <div className="sheet-copy">
-                <span className="section-kicker">Scheda pezzo · Drop 01 / 2026</span>
+                <span className="section-kicker">BLEACHWEAR · Scheda pezzo · Drop 01 / 2026</span>
                 <div className="sheet-title-row">
                   <h1 id="product-title">{product.name}</h1>
                   <span className="sheet-price">{money(product.price)}</span>
@@ -159,8 +159,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
 
         <footer className="footer-card">
           <div>
-            <Image className="brand-mark" src="/logo.png" alt="" width={34} height={34} />
-            <strong>bleachwears</strong>
+            <span className="brand-sigil" aria-hidden="true">B<i /></span>
+            <strong>BLEACHWEAR</strong>
           </div>
           <p>Coloriamo togliendo colore. Ogni capo passa dalle nostre mani e diventa irripetibile.</p>
           <div>
@@ -172,6 +172,7 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
             <Link href="/legale/spedizioni-e-resi">Spedizioni e resi</Link>
             <Link href="/legale/privacy">Privacy</Link>
           </nav>
+          <div className="footer-wordmark" aria-hidden="true">BLEACHWEAR</div>
         </footer>
       </div>
     </div>

@@ -324,7 +324,7 @@ export function CheckoutView({
     return (
       <section className="screen checkout-screen" aria-labelledby="checkout-empty-title">
         <div className="checkout-done">
-          <span className="section-kicker">Checkout</span>
+          <span className="section-kicker">BLEACHWEAR · Checkout</span>
           <h1 id="checkout-empty-title">Il carrello è vuoto.</h1>
           <p>Prima scegli un capo dal drop, oppure componine uno nel Custom Lab.</p>
           <button type="button" className="solid-action" onClick={onBackToShop}>Apri il drop</button>
@@ -337,7 +337,7 @@ export function CheckoutView({
     <section className="screen checkout-screen" aria-labelledby="checkout-title">
       <header className="checkout-head">
         <div>
-          <span className="section-kicker">Checkout · Drop 01 / 2026</span>
+          <span className="section-kicker">BLEACHWEAR · Checkout · Drop 01 / 2026</span>
           <h1 id="checkout-title">Chiudi il giro.</h1>
           <p>Tre passaggi, nessuna registrazione. I capi partono dopo la lavorazione a mano.</p>
         </div>

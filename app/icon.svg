@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="BLEACHWEAR">
+  <rect width="512" height="512" fill="#090909"/>
+  <circle cx="392" cy="118" r="150" fill="none" stroke="#f3eee3" stroke-opacity="0.14" stroke-width="3"/>
+  <circle cx="392" cy="118" r="96" fill="none" stroke="#f3eee3" stroke-opacity="0.08" stroke-width="3"/>
+  <text x="256" y="372" text-anchor="middle" font-family="Arial Narrow, Helvetica, Arial, sans-serif" font-size="380" font-weight="900" letter-spacing="-18" fill="#f3eee3">B</text>
+  <path d="M150 96c34-26 86-20 104 10 12 20 2 40-18 48-8 22-4 44-18 58-12 12-34 8-40-10-5-16 4-30-2-46-22-6-38-36-26-60z" fill="#e7dcc4"/>
+  <circle cx="382" cy="330" r="13" fill="#e7dcc4"/>
+  <circle cx="420" cy="376" r="8" fill="#f3eee3" fill-opacity="0.72"/>
+  <rect x="72" y="430" width="368" height="6" fill="#f3eee3"/>
+</svg>

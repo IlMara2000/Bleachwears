@@ -15,7 +15,7 @@ const sans = Inter_Tight({
   display: "swap",
 });
 
-const title = "STENCIL LAB — One image. One style. | Bleachwears";
+const title = "STENCIL LAB — One image. One style. | BLEACHWEAR";
 const description =
   "Carica una fotografia e scarica un'illustrazione stencil monocromatica ad alto contrasto: nero piatto, ombre nette, soggetto intatto.";
 

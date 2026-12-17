@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Genera il set di icone del sito dal marchio quadrato.
-// Uso: node scripts/genera-icone.mjs [sorgente] [--out public] [--bg "#171a1c"] [--with-og]
+// Uso: node scripts/genera-icone.mjs [sorgente] [--out public] [--bg "#090909"] [--with-og]
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
@@ -9,7 +9,7 @@ function parseArgs(argv) {
   const opts = {
     src: "logo-bw-square.svg",
     out: "public",
-    bg: "#171a1c",
+    bg: "#090909",
     lum: 125,
     spread: 26,
     margin: 0.005,
@@ -129,22 +129,22 @@ async function onSolidBackground(square, size, scale, rgb) {
 // Layout della card social: marchio a sinistra, testo a destra.
 function cardSvg() {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#171a1c" />
-  <circle cx="1010" cy="150" r="330" fill="none" stroke="#f4e5c5" stroke-opacity="0.08" stroke-width="3" />
-  <circle cx="1010" cy="150" r="240" fill="none" stroke="#f4e5c5" stroke-opacity="0.05" stroke-width="3" />
+  <rect width="1200" height="630" fill="#090909" />
+  <circle cx="1010" cy="150" r="330" fill="none" stroke="#f3eee3" stroke-opacity="0.08" stroke-width="3" />
+  <circle cx="1010" cy="150" r="240" fill="none" stroke="#f3eee3" stroke-opacity="0.05" stroke-width="3" />
   <text x="468" y="252" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="bold"
-        letter-spacing="7" fill="#f08a45">DROP 01 / 2026</text>
+        letter-spacing="7" fill="#a49e92">DROP 01 / 2026</text>
   <text x="462" y="356" font-family="Arial Black, Helvetica, sans-serif" font-size="76" font-weight="900"
-        letter-spacing="1" fill="#f5edde">BLEACHWEARS</text>
-  <rect x="468" y="392" width="86" height="6" fill="#efb53c" />
-  <text x="468" y="452" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#cfc7ba">
+        letter-spacing="1" fill="#f3eee3">BLEACHWEAR</text>
+  <rect x="468" y="392" width="86" height="6" fill="#e7dcc4" />
+  <text x="468" y="452" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#cfc9ba">
     Candeggina su cotone, un pezzo alla volta.
   </text>
-  <text x="468" y="492" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#cfc7ba">
+  <text x="468" y="492" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#cfc9ba">
     Fatti a mano in Italia, nessun reprint.
   </text>
   <text x="468" y="560" font-family="Helvetica, Arial, sans-serif" font-size="22" letter-spacing="3"
-        fill="#8d867a">BLEACHWEARS.VERCEL.APP</text>
+        fill="#9a968c">BLEACHWEARS.VERCEL.APP</text>
 </svg>`;
 }
 

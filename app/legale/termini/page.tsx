@@ -5,9 +5,9 @@ import { SELLER } from "@/lib/shop/business";
 import { socialMetadata } from "@/lib/seo";
 import { LegalShell } from "../LegalShell";
 
-const title = "Termini di vendita — Bleachwears";
+const title = "Termini di vendita — BLEACHWEAR";
 const description =
-  "Come funzionano ordini, prezzi, lavorazione a mano, recesso e garanzia sui capi Bleachwears.";
+  "Come funzionano ordini, prezzi, lavorazione a mano, recesso e garanzia sui capi BLEACHWEAR.";
 
 export const metadata: Metadata = {
   title,

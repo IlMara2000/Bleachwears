@@ -471,9 +471,9 @@ export function BleachwearsApp() {
           Vai al contenuto
         </a>
         <header className="topbar">
-          <button className="brand-button" type="button" onClick={() => navigate("links")} aria-label="Bleachwears, vai alla home">
-            <Image className="brand-mark" src="/logo.png" alt="" width={34} height={34} priority />
-            <span>bleachwears</span>
+          <button className="brand-button" type="button" onClick={() => navigate("links")} aria-label="BLEACHWEAR, vai alla home">
+            <span className="brand-sigil" aria-hidden="true">B<i /></span>
+            <span>BLEACHWEAR</span>
           </button>
 
           <nav className="primary-nav" aria-label="Navigazione principale">
@@ -501,7 +501,7 @@ export function BleachwearsApp() {
           <div className="ticker-track">
             {[0, 1].map((group) => (
               <span className="ticker-group" key={group}>
-                <b>bleachwears</b>
+                <b>BLEACHWEAR</b>
                 <i>candeggina su cotone</i>
                 <b>un pezzo alla volta</b>
                 <i>nessun reprint</i>
@@ -545,7 +545,7 @@ export function BleachwearsApp() {
             <section className="screen shop-screen" aria-labelledby="shop-title">
               <header className="drop-hero">
                 <div className="drop-hero-copy">
-                  <span className="section-kicker">Drop 01 / 2026</span>
+                  <span className="section-kicker">BLEACHWEAR — Drop 01 / 2026</span>
                   <h1 id="shop-title">Capi diversi, per davvero.</h1>
                   <p>Candeggina e acrilico, lavorati a mano pezzo per pezzo. Ogni reazione è diversa, e la differenza è il capo.</p>
                   <ul className="drop-facts">
@@ -556,7 +556,7 @@ export function BleachwearsApp() {
                 </div>
 
                 <aside className="drop-ticket" aria-label="Dettagli del drop">
-                  <span className="ticket-head">Bleachwears · Drop 01</span>
+                  <span className="ticket-head">BLEACHWEAR · Drop 01</span>
                   <strong className="ticket-number">{String(catalogProducts.length).padStart(2, "0")}</strong>
                   <span className="ticket-label">pezzi sul banco</span>
                   <div className="ticket-rule" aria-hidden="true" />
@@ -681,7 +681,7 @@ export function BleachwearsApp() {
             <section className="screen lab-screen" aria-labelledby="lab-title">
               <div className="lab-heading-grid">
                 <article className="bento-card lab-heading-card">
-                  <span className="section-kicker">Custom Lab</span>
+                  <span className="section-kicker">BLEACHWEAR — Custom Lab</span>
                   <h1 id="lab-title">Componilo come un gioco.</h1>
                   <p>Scegli la base, il segno e la reazione. L’anteprima cambia con te, passo dopo passo.</p>
                 </article>
@@ -785,7 +785,7 @@ export function BleachwearsApp() {
                   {labStep === 2 && (
                     <div className="builder-body">
                       <fieldset>
-                        <legend>Archivio Bleachwears</legend>
+                        <legend>Archivio BLEACHWEAR</legend>
                         <div className="design-options">
                           {designs.map((item) => (
                             <button key={item.id} type="button" className={design === item.id ? "design-tile is-selected" : "design-tile"} onClick={() => updateSelection(setDesign, item.id)} aria-pressed={design === item.id}>
@@ -909,7 +909,7 @@ export function BleachwearsApp() {
         </main>
 
         <footer className="footer-card">
-          <div><Image className="brand-mark" src="/logo.png" alt="" width={34} height={34} /><strong>bleachwears</strong></div>
+          <div><span className="brand-sigil" aria-hidden="true">B<i /></span><strong>BLEACHWEAR</strong></div>
           <p>Coloriamo togliendo colore. Ogni capo passa dalle nostre mani e diventa irripetibile.</p>
           <div><span>Fatto a mano in Italia · © 2026</span><button type="button" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>Torna su ↑</button></div>
           <nav className="footer-legal" aria-label="Informazioni legali">
@@ -917,6 +917,7 @@ export function BleachwearsApp() {
             <a href="/legale/spedizioni-e-resi">Spedizioni e resi</a>
             <a href="/legale/privacy">Privacy</a>
           </nav>
+          <div className="footer-wordmark" aria-hidden="true">BLEACHWEAR</div>
         </footer>
 
       </div>
@@ -948,7 +949,7 @@ export function BleachwearsApp() {
             </div>
             {cartItems.length === 0 ? (
               <div className="cart-empty">
-                <Image className="brand-mark" src="/logo.png" alt="" width={66} height={66} />
+                <span className="cart-wordmark" aria-hidden="true">BLEACHWEAR</span>
                 <p>Inizia da un drop oppure crea qualcosa nel Custom Lab.</p>
                 <button type="button" className="solid-action" onClick={() => closeCartAndNavigate("shop")}>Scopri il drop</button>
               </div>
@@ -979,10 +980,10 @@ export function BleachwearsApp() {
 }
 
 const acrylicColors = [
-  { id: "osso", name: "Osso", hex: "#f5edde" },
-  { id: "rosso", name: "Rosso", hex: "#c0272d" },
-  { id: "giallo", name: "Giallo", hex: "#efb53c" },
-  { id: "acqua", name: "Acqua", hex: "#2f8076" },
+  { id: "osso", name: "Osso", hex: "#f3eee3" },
+  { id: "ruggine", name: "Ruggine", hex: "#c47a45" },
+  { id: "cenere", name: "Cenere", hex: "#8f8b82" },
+  { id: "ghiaccio", name: "Ghiaccio", hex: "#d8d5cc" },
 ];
 
 type Splat = {
@@ -1104,7 +1105,7 @@ function SplashGame({ addToCart }: { addToCart: (item: NewCartItem) => void }) {
           paint(box.left + box.width * (0.28 + Math.random() * 0.44), box.top + box.height * (0.28 + Math.random() * 0.44), box);
         }}
       >
-        <GarmentVisual type="tee" color="#14171f" reaction={color.hex} art="sample" />
+        <GarmentVisual type="tee" color="#101010" reaction={color.hex} art="sample" />
         {splats.map((splat) => (
           <span
             key={splat.id}
@@ -1198,6 +1199,7 @@ function BentoHome({
       <div className="home-board">
         <article className="poster-hero">
           <div className="poster-copy">
+            <p className="poster-brand">BLEACHWEAR</p>
             <div className="poster-meta">
               <span>Collettivo</span>
               <span>Italia</span>

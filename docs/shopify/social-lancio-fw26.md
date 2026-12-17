@@ -240,7 +240,7 @@ Link in bio.
 Tre, in fondo alla caption, mai nella prima riga:
 
 ```
-#bleachwears #dropfw26 #dipintoamano
+#bleachwear #dropfw26 #dipintoamano
 ```
 
 Non aggiungerne altri per "portata": su un catalogo di due capi portano visitatori che non comprano e sporcano i dati. Se in futuro apri un account TikTok, gli stessi tre valgono.

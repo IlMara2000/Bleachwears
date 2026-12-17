@@ -1,29 +1,35 @@
 {
-  "name": "Bleachwears — Custom streetwear",
-  "short_name": "Bleachwears",
-  "description": "Streetwear personalizzato a mano con candeggina.",
+  "name": "BLEACHWEAR — Custom streetwear",
+  "short_name": "BLEACHWEAR",
+  "description": "BLEACHWEAR: streetwear personalizzato a mano con candeggina.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f2f5f1",
-  "theme_color": "#171a1c",
+  "background_color": "#090909",
+  "theme_color": "#090909",
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-icon/192",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/pwa-icon/512",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512-maskable.png",
+      "src": "/pwa-icon/maskable",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

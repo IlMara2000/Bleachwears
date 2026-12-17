@@ -40,7 +40,7 @@ export async function createCheckoutSession(order: StoredOrder, origin: string) 
   body.set("client_reference_id", order.id);
   body.set("metadata[order]", order.id);
   body.set("payment_intent_data[metadata][order]", order.id);
-  body.set("payment_intent_data[description]", `Bleachwears · ${order.id}`);
+  body.set("payment_intent_data[description]", `BLEACHWEAR · ${order.id}`);
   body.set("payment_method_types[0]", "card");
   body.set("success_url", `${origin}/?ordine=${order.id}&stato=pagato&session_id={CHECKOUT_SESSION_ID}#checkout`);
   body.set("cancel_url", `${origin}/?ordine=${order.id}&stato=annullato#checkout`);

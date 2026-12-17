@@ -82,7 +82,7 @@ export function catalogStructuredData(products: Product[]) {
         "@id": organizationId,
         name: SELLER.brand,
         url: home,
-        logo: absoluteUrl("/icon-192.png"),
+        logo: absoluteUrl("/icon.svg"),
         sameAs: [SELLER.instagram],
       },
       {

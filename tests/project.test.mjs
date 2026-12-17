@@ -1,7 +1,6 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
-import sharp from "sharp";
 
 const root = new URL("../", import.meta.url);
 
@@ -17,10 +16,10 @@ test("is configured as a Next.js app deployable on Vercel or Cloudflare", async 
   assert.doesNotMatch(packageJson, /vinext|drizzle-orm/);
   assert.match(packageJson, /@opennextjs\/cloudflare/);
   assert.match(page, /BleachwearsApp/);
-  assert.match(layout, /Bleachwears — Custom streetwear/);
+  assert.match(layout, /BLEACHWEAR — Custom streetwear/);
 });
 
-test("ships the comic-ink identity, installable assets and a safe Supabase catalog", async () => {
+test("ships the BLEACHWEAR bleach identity, installable assets and a safe Supabase catalog", async () => {
   const [manifest, migration, envExample, app, styles] = await Promise.all([
     readFile(new URL("public/manifest.webmanifest", root), "utf8"),
     readFile(new URL("supabase/migrations/20260803101430_initial_catalog.sql", root), "utf8"),
@@ -52,10 +51,13 @@ test("ships the comic-ink identity, installable assets and a safe Supabase catal
   assert.match(styles, /\.home-board/);
   assert.match(styles, /safe-area-inset-bottom/);
   assert.match(styles, /100dvh/);
-  assert.match(styles, /--canvas: #f2e7d3/);
-  assert.match(styles, /--acid: #efb53c/);
-  assert.match(styles, /--hot: #c0272d/);
-  assert.match(styles, /--paper: #f5edde/);
+  assert.match(styles, /--canvas: #090909/);
+  assert.match(styles, /--acid: #e7dcc4/);
+  assert.match(styles, /--hot: #c47a45/);
+  assert.match(styles, /--paper: #f3eee3/);
+  assert.doesNotMatch(styles, /#efb53c|#c0272d|#1e4c8c/);
+  assert.match(manifest, /"short_name": "BLEACHWEAR"/);
+  assert.doesNotMatch(manifest, /Bleachwears|BLEACHWEARS/);
   assert.match(styles, /\.shape-patchwork/);
   assert.match(styles, /\.product-sheet/);
   assert.match(styles, /\.checkout-layout/);
@@ -63,12 +65,10 @@ test("ships the comic-ink identity, installable assets and a safe Supabase catal
   assert.doesNotMatch(styles, /--mint: #a8efcf|halo-burn|#d9ff00/);
 
   await Promise.all([
-    access(new URL("public/favicon.png", root)),
-    access(new URL("public/apple-touch-icon.png", root)),
-    access(new URL("public/icon-192.png", root)),
-    access(new URL("public/icon-512.png", root)),
-    access(new URL("public/icon-512-maskable.png", root)),
-    access(new URL("public/og.png", root)),
+    access(new URL("app/icon.svg", root)),
+    access(new URL("app/apple-icon.tsx", root)),
+    access(new URL("app/opengraph-image.tsx", root)),
+    access(new URL("app/pwa-icon/[size]/route.tsx", root)),
   ]);
 });
 
@@ -136,108 +136,38 @@ test("creates and verifies card payments on the server only", async () => {
   assert.doesNotMatch(app, /STRIPE_SECRET_KEY|api\.stripe\.com/);
 });
 
-// Legge dimensioni e presenza del canale alpha dall'header IHDR, senza dipendenze.
-function pngInfo(buffer) {
-  assert.equal(buffer.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "non è un PNG");
-  assert.equal(buffer.subarray(12, 16).toString("ascii"), "IHDR");
-  const colorType = buffer[25];
-  return {
-    width: buffer.readUInt32BE(16),
-    height: buffer.readUInt32BE(20),
-    hasAlpha: colorType === 4 || colorType === 6,
-  };
-}
+test("generates icons and the social card with the BLEACHWEAR name and sizes", async () => {
+  const [icon, apple, og, pwa, manifestRaw] = await Promise.all([
+    readFile(new URL("app/icon.svg", root), "utf8"),
+    readFile(new URL("app/apple-icon.tsx", root), "utf8"),
+    readFile(new URL("app/opengraph-image.tsx", root), "utf8"),
+    readFile(new URL("app/pwa-icon/[size]/route.tsx", root), "utf8"),
+    readFile(new URL("public/manifest.webmanifest", root), "utf8"),
+  ]);
 
-test("ships icons and a social card at the sizes and opacity the platforms require", async () => {
-  const expected = [
-    // iOS e le icone maskable non gestiscono la trasparenza: devono essere opache.
-    ["favicon.png", 64, 64, true],
-    ["logo.png", 512, 512, true],
-    ["icon-192.png", 192, 192, true],
-    ["icon-512.png", 512, 512, true],
-    ["apple-touch-icon.png", 180, 180, false],
-    ["icon-512-maskable.png", 512, 512, false],
-    ["og.png", 1200, 630, false],
-  ];
+  assert.match(icon, /BLEACHWEAR/);
+  assert.match(icon, /#090909/);
+  assert.match(apple, /width: 180, height: 180/);
+  assert.match(og, /BLEACHWEAR/);
+  assert.match(og, /width: 1200, height: 630/);
+  assert.doesNotMatch(og, /Bleachwears|BLEACHWEARS/);
+  assert.match(pwa, /"192": 192/);
+  assert.match(pwa, /"512": 512/);
+  assert.match(pwa, /maskable: 512/);
 
-  for (const [name, width, height, hasAlpha] of expected) {
-    const info = pngInfo(await readFile(new URL(`public/${name}`, root)));
-    assert.equal(info.width, width, `${name}: larghezza`);
-    assert.equal(info.height, height, `${name}: altezza`);
-    assert.equal(info.hasAlpha, hasAlpha, `${name}: canale alpha`);
-  }
-
-  /* Le misure dichiarate nel manifest devono combaciare con i file, o il browser scarta l'icona. */
-  const manifest = JSON.parse(await readFile(new URL("public/manifest.webmanifest", root), "utf8"));
-  for (const icon of manifest.icons) {
-    const info = pngInfo(await readFile(new URL(`public/${icon.src.replace(/^\//, "")}`, root)));
-    assert.equal(`${info.width}x${info.height}`, icon.sizes, `${icon.src}: sizes del manifest`);
-  }
-});
-
-const INK_BACKGROUND = [0x17, 0x1a, 0x1c];
-
-// Quanto spazio occupa davvero il marchio: su fondo trasparente conta l'alpha,
-// sulle icone opache conta la distanza dal colore di fondo.
-async function markShape(buffer, transparent) {
-  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-  let minX = info.width;
-  let minY = info.height;
-  let maxX = -1;
-  let maxY = -1;
-  let ink = 0;
-
-  for (let y = 0; y < info.height; y += 1) {
-    for (let x = 0; x < info.width; x += 1) {
-      const offset = (y * info.width + x) * 4;
-      const isInk = transparent
-        ? data[offset + 3] > 200
-        : Math.abs(data[offset] - INK_BACKGROUND[0]) +
-            Math.abs(data[offset + 1] - INK_BACKGROUND[1]) +
-            Math.abs(data[offset + 2] - INK_BACKGROUND[2]) > 48;
-      if (!isInk) continue;
-      ink += 1;
-      if (x < minX) minX = x;
-      if (y < minY) minY = y;
-      if (x > maxX) maxX = x;
-      if (y > maxY) maxY = y;
-    }
-  }
-
-  assert.ok(maxX >= 0, "icona vuota: nessun pixel di marchio");
-  return {
-    widthFill: (maxX - minX + 1) / info.width,
-    coverage: ink / (info.width * info.height),
-  };
-}
-
-test("keeps the mark big enough to read inside the small icons", async () => {
-  /*
-   * Soglie volutamente larghe: servono a intercettare un marchio rimpicciolito
-   * per sbaglio (margini sbagliati, sorgente diverso), non a fissare il disegno.
-   * Le icone opache stanno più basse perché il contenuto è dentro la zona sicura.
-   */
-  const cases = [
-    ["favicon.png", true, 0.92, 0.42],
-    ["logo.png", true, 0.9, 0.42],
-    ["icon-192.png", true, 0.92, 0.42],
-    ["icon-512.png", true, 0.92, 0.42],
-    ["apple-touch-icon.png", false, 0.7, 0.24],
-    ["icon-512-maskable.png", false, 0.72, 0.26],
-    ["og.png", false, 0.7, 0.05],
-  ];
-
-  for (const [name, transparent, minWidthFill, minCoverage] of cases) {
-    const shape = await markShape(await readFile(new URL(`public/${name}`, root)), transparent);
-    assert.ok(
-      shape.widthFill >= minWidthFill,
-      `${name}: il marchio copre solo ${(shape.widthFill * 100).toFixed(1)}% della larghezza`
-    );
-    assert.ok(
-      shape.coverage >= minCoverage,
-      `${name}: inchiostro al ${(shape.coverage * 100).toFixed(1)}% dell'area`
-    );
-  }
+  /* Le icone dichiarate nel manifest sono quelle generate, con le misure giuste. */
+  const manifest = JSON.parse(manifestRaw);
+  assert.equal(manifest.name, "BLEACHWEAR — Custom streetwear");
+  assert.equal(manifest.theme_color, "#090909");
+  assert.deepEqual(
+    manifest.icons.map((entry) => [entry.src, entry.sizes]),
+    [
+      ["/icon.svg", "any"],
+      ["/pwa-icon/192", "192x192"],
+      ["/pwa-icon/512", "512x512"],
+      ["/pwa-icon/maskable", "512x512"],
+    ],
+  );
 });
 
 test("answers 503 from both press endpoints before spending a generation", async () => {

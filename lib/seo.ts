@@ -34,14 +34,14 @@ export function socialMetadata({
       url: path,
       type: "website",
       locale: "it_IT",
-      siteName: "Bleachwears",
-      images: [{ url: "/og.png", width: 1200, height: 630, alt: title }],
+      siteName: "BLEACHWEAR",
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: title }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og.png"],
+      images: ["/opengraph-image"],
     },
   };
 }

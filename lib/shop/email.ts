@@ -49,7 +49,7 @@ export function orderEmailContent(order: StoredOrder): EmailContent {
   const method = getShippingMethod(order.shipping);
   const fullName = [order.customer.firstName, order.customer.lastName].filter(Boolean).join(" ").trim();
   const greeting = fullName ? `Grazie ${fullName}` : "Grazie";
-  const subject = `Ordine ${order.id} confermato — Bleachwears`;
+  const subject = `Ordine ${order.id} confermato — BLEACHWEAR`;
 
   const lineText = order.lines.map(
     (line) =>
@@ -77,7 +77,7 @@ export function orderEmailContent(order: StoredOrder): EmailContent {
     address ? `Indirizzo: ${address}.` : "",
     "",
     "Rispondi a questa email per qualsiasi cosa.",
-    "— Bleachwears",
+    "— BLEACHWEAR",
   ]
     .filter((line) => line !== undefined)
     .join("\n");
@@ -86,11 +86,11 @@ export function orderEmailContent(order: StoredOrder): EmailContent {
     .map(
       (line) => `
         <tr>
-          <td style="padding:10px 0;border-bottom:1px solid #e7e1d4;">
+          <td style="padding:10px 0;border-bottom:1px solid #2b2b28;">
             <strong>${escape(line.name)}</strong>${line.size ? ` · ${escape(line.size)}` : ""}
-            <div style="color:#6b6459;font-size:13px;">${escape(line.detail)}</div>
+            <div style="color:#9a968c;font-size:13px;">${escape(line.detail)}</div>
           </td>
-          <td style="padding:10px 0;border-bottom:1px solid #e7e1d4;text-align:right;white-space:nowrap;">
+          <td style="padding:10px 0;border-bottom:1px solid #2b2b28;text-align:right;white-space:nowrap;">
             ${line.quantity} × ${escape(money(line.total))}
           </td>
         </tr>`,
@@ -99,9 +99,9 @@ export function orderEmailContent(order: StoredOrder): EmailContent {
 
   const html = `<!doctype html>
 <html lang="it">
-  <body style="margin:0;background:#f4f0e6;font-family:Helvetica,Arial,sans-serif;color:#171a1c;">
+  <body style="margin:0;background:#090909;font-family:Helvetica,Arial,sans-serif;color:#f3eee3;">
     <div style="max-width:560px;margin:0 auto;padding:32px 24px;">
-      <p style="margin:0 0 8px;font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:#6b6459;">Bleachwears</p>
+      <p style="margin:0 0 8px;font-size:20px;font-weight:900;letter-spacing:0.12em;text-transform:uppercase;color:#f3eee3;">BLEACHWEAR</p>
       <h1 style="margin:0 0 16px;font-size:26px;line-height:1.2;">Ordine confermato</h1>
       <p style="margin:0 0 8px;font-size:15px;">${escape(greeting)},</p>
       <p style="margin:0 0 20px;font-size:15px;line-height:1.5;">
@@ -110,22 +110,22 @@ export function orderEmailContent(order: StoredOrder): EmailContent {
       </p>
       <table style="width:100%;border-collapse:collapse;font-size:14px;">${rows}
         <tr>
-          <td style="padding:10px 0;color:#6b6459;">Subtotale</td>
+          <td style="padding:10px 0;color:#9a968c;">Subtotale</td>
           <td style="padding:10px 0;text-align:right;">${escape(money(order.subtotal))}</td>
         </tr>
         <tr>
-          <td style="padding:10px 0;color:#6b6459;">Spedizione · ${escape(method.label)}</td>
+          <td style="padding:10px 0;color:#9a968c;">Spedizione · ${escape(method.label)}</td>
           <td style="padding:10px 0;text-align:right;">${order.shippingCost > 0 ? escape(money(order.shippingCost)) : "gratuita"}</td>
         </tr>
         <tr>
-          <td style="padding:12px 0;border-top:1px solid #171a1c;font-weight:bold;">Totale</td>
-          <td style="padding:12px 0;border-top:1px solid #171a1c;text-align:right;font-weight:bold;">${escape(money(order.total))}</td>
+          <td style="padding:12px 0;border-top:1px solid #f3eee3;font-weight:bold;">Totale</td>
+          <td style="padding:12px 0;border-top:1px solid #f3eee3;text-align:right;font-weight:bold;">${escape(money(order.total))}</td>
         </tr>
       </table>
-      <p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#6b6459;">
+      <p style="margin:20px 0 0;font-size:13px;line-height:1.5;color:#9a968c;">
         Consegna stimata: ${escape(method.eta)}.${address ? `<br />Indirizzo: ${escape(address)}.` : ""}
       </p>
-      <p style="margin:24px 0 0;font-size:13px;color:#6b6459;">Rispondi a questa email per qualsiasi cosa.</p>
+      <p style="margin:24px 0 0;font-size:13px;color:#9a968c;">Rispondi a questa email per qualsiasi cosa.</p>
     </div>
   </body>
 </html>`;

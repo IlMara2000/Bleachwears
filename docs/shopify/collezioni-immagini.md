@@ -19,7 +19,7 @@ Solo per le collezioni **pubblicate** (vedi `collezioni-testi.md`): Drop FW26, N
 Cappotto cammello indossato aperto su dolcevita nero, mezza figura, fondo scuro. In alternativa flat lay con cappotto e maglia sovrapposti.
 
 **Alt** (81):
-Cappotto doppiopetto cammello aperto su dolcevita nero, campagna FW26 Bleachwears
+Cappotto doppiopetto cammello aperto su dolcevita nero, campagna FW26 BLEACHWEAR
 
 **Didascalia** (31):
 FW26 — due capi, un abbinamento
@@ -112,7 +112,7 @@ Ultime taglie
 Griglia di quattro capi accostati su fondo scuro: felpa, t-shirt, cappotto, dolcevita. È la copertina che deve dire "c'è tutto" senza testo.
 
 **Alt** (87):
-Quattro capi Bleachwears accostati su fondo scuro: felpa, t-shirt, cappotto e dolcevita
+Quattro capi BLEACHWEAR accostati su fondo scuro: felpa, t-shirt, cappotto e dolcevita
 
 **Didascalia** (20):
 Il catalogo completo
