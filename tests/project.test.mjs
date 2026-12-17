@@ -149,4 +149,3 @@ test("renders the legal pages with shipping data from the shared catalog", async
   assert.match(privacy, /art\. 6\.1\.b GDPR/);
   assert.match(privacy, /Cookie/);
 });
-
