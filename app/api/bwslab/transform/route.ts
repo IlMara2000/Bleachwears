@@ -1,67 +1,89 @@
 import { NextResponse } from "next/server";
 import { budgetMessage, reserveGeneration } from "@/lib/stencil/budget";
-import { MIME_BY_KIND, readDimensions, sniffKind } from "@/lib/stencil/image-size";
+import { claimRequest, completeRequest, failRequest, requestIdFrom } from "@/lib/stencil/idempotency";
 import { clientIdFrom, takeToken } from "@/lib/stencil/rate-limit";
 import { StencilError, activeModel, isConfigured, transformImage } from "@/lib/stencil/provider";
+import { readImageUpload } from "@/lib/stencil/upload";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 300;
 
-/** Vercel caps a request body at 4.5 MB: stay below it and refuse early. */
-const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
-
 export async function POST(request: Request) {
-  if (!isConfigured()) {
+  if (!isConfigured("lab")) {
     return NextResponse.json(
       { error: "Il generatore non è configurato su questo deploy: manca la chiave del provider." },
       { status: 503 },
     );
   }
 
-  const limit = takeToken(clientIdFrom(request));
+  const requestId = requestIdFrom(request);
+  const claimed = claimRequest(requestId);
+
+  if (claimed.mode === "busy") {
+    return NextResponse.json(
+      { error: "Questa generazione è già in corso: aspetta che finisca invece di rilanciarla." },
+      {
+        status: 409,
+        headers: { "Retry-After": String(claimed.retryAfterSeconds), "Cache-Control": "no-store" },
+      },
+    );
+  }
+
+  /*
+   * A retry after a timeout gets the image the first attempt produced: it costs
+   * nothing, so it comes before the rate limit and the daily guard.
+   */
+  if (claimed.mode === "reuse") {
+    return new NextResponse(new Uint8Array(claimed.image.bytes), {
+      status: 200,
+      headers: {
+        "Content-Type": claimed.image.mimeType,
+        "Content-Length": String(claimed.image.bytes.length),
+        "Cache-Control": "no-store, max-age=0",
+        "X-Stencil-Model": activeModel("lab"),
+        "X-Stencil-Reused": "1",
+      },
+    });
+  }
+
+  /* La soglia di frequenza è per pagina: il lab non consuma quella della pressa. */
+  const limit = takeToken(`lab:${clientIdFrom(request)}`);
   if (!limit.allowed) {
+    /* Nessuna generazione: l'id va liberato, o il retry con lo stesso id troverebbe "in corso". */
+    failRequest(requestId);
     return NextResponse.json(
       { error: "Troppe trasformazioni da questa connessione. Riprova tra qualche minuto." },
       { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } },
     );
   }
 
-  let upload: FormDataEntryValue | null;
+  let form: FormData;
   try {
-    const form = await request.formData();
-    upload = form.get("image");
+    form = await request.formData();
   } catch {
+    failRequest(requestId);
     return NextResponse.json({ error: "Manda l'immagine come form data multipart." }, { status: 400 });
   }
 
-  if (!(upload instanceof File) || upload.size === 0) {
-    return NextResponse.json({ error: "Nessuna immagine allegata." }, { status: 400 });
+  const uploaded = await readImageUpload(form);
+  if (!uploaded.ok) {
+    failRequest(requestId);
+    return uploaded.response;
   }
 
-  if (upload.size > MAX_UPLOAD_BYTES) {
-    return NextResponse.json({ error: "Immagine troppo grande: resta sotto i 4 MB." }, { status: 413 });
-  }
-
-  const bytes = Buffer.from(await upload.arrayBuffer());
-  const kind = sniffKind(bytes);
-  if (!kind) {
-    return NextResponse.json({ error: "Solo immagini JPG, PNG e WEBP." }, { status: 415 });
-  }
-
-  const size = readDimensions(bytes, kind);
-  if (!size || size.width < 32 || size.height < 32) {
-    return NextResponse.json({ error: "Questa immagine sembra vuota o illeggibile." }, { status: 422 });
-  }
+  const { bytes, width, height, mimeType } = uploaded.upload;
 
   /*
    * The ceiling is checked here, before the provider is touched: a refused
    * generation must cost nothing. It counts the attempt, not the success.
    */
-  const reservation = await reserveGeneration();
+  const reservation = await reserveGeneration("lab");
   if (!reservation.allowed) {
     const { cap, used, resetAt } = reservation.budget;
     console.warn(JSON.stringify({ event: "bwslab.budget", ok: false, cap, used }));
+    /* Il tetto ha rifiutato prima di generare: niente immagine, niente id occupato. */
+    failRequest(requestId);
 
     return NextResponse.json(
       { error: budgetMessage(reservation.budget), budget: reservation.budget },
@@ -78,24 +100,25 @@ export async function POST(request: Request) {
   const started = Date.now();
 
   try {
-    const result = await transformImage({
-      bytes,
-      mimeType: MIME_BY_KIND[kind],
-      width: size.width,
-      height: size.height,
-    });
+    const result = await transformImage({ bytes, mimeType, width, height, section: "lab" });
 
     /* Real numbers only: this log line is the cost ledger. */
     console.info(
       JSON.stringify({
         event: "bwslab.transform",
         ok: true,
-        input: { width: size.width, height: size.height, bytes: bytes.length },
+        input: { width, height, bytes: bytes.length },
         outputBytes: result.bytes.length,
         ms: Date.now() - started,
         spend: { used: reservation.budget.used, cap: reservation.budget.cap },
+        requestId: requestId ? "present" : "missing",
       }),
     );
+
+    completeRequest(requestId, { bytes: result.bytes, mimeType: result.mimeType });
+
+    /* The image exists: the slot is spent, not provisional. */
+    await reservation.confirm();
 
     return new NextResponse(new Uint8Array(result.bytes), {
       status: 200,
@@ -103,14 +126,18 @@ export async function POST(request: Request) {
         "Content-Type": result.mimeType,
         "Content-Length": String(result.bytes.length),
         "Cache-Control": "no-store, max-age=0",
-        "X-Stencil-Model": activeModel(),
+        "X-Stencil-Model": activeModel("lab"),
       },
     });
   } catch (error) {
     const status = error instanceof StencilError ? error.status : 500;
     const message = error instanceof StencilError ? error.message : "Qualcosa si è rotto mentre disegnava. Riprova.";
 
-    console.error(JSON.stringify({ event: "bwslab.transform", ok: false, status, ms: Date.now() - started }));
+    /* No image came back, so the slot goes back on the day it was taken. */
+    await reservation.refund();
+    failRequest(requestId);
+
+    console.error(JSON.stringify({ event: "bwslab.transform", ok: false, status, ms: Date.now() - started, refund: true }));
 
     return NextResponse.json({ error: message }, { status });
   }

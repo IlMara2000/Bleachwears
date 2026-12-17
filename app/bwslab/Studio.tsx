@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { clearPrint, loadPrint, savePrint } from "@/lib/stencil/archive";
+import { finishAttempt, startAttempt } from "@/lib/stencil/attempt";
 import {
   LOCAL_ENGINE_LABEL,
   STENCIL_STYLES,
@@ -10,6 +12,7 @@ import {
   segmentSubject,
   type StencilStyle,
 } from "@/lib/stencil/local";
+import { Icon } from "../ui/Icon";
 import MaskEditorOverlay from "./MaskEditorOverlay";
 import styles from "./stencil.module.css";
 
@@ -32,7 +35,14 @@ type Generated = {
   fileName: string;
 };
 
-type Status = { configured: boolean; provider?: string; model: string; resolution: string };
+type Status = {
+  configured: boolean;
+  provider?: string;
+  model: string;
+  resolution: string;
+  scope?: string;
+  budget?: { cap: number; used: number; remaining: number; resetAt?: string };
+};
 
 /** The only knob the local engine exposes: which look to print. */
 function StyleSwitch({
@@ -179,6 +189,8 @@ export default function Studio() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [source, setSource] = useState<Prepared | null>(null);
   const [generated, setGenerated] = useState<Generated | null>(null);
+  /** La seconda stampa della stessa generazione, ricavata qui dall'originale. */
+  const [cartoon, setCartoon] = useState<Generated | null>(null);
   const [status, setStatus] = useState<Status | null>(null);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -195,6 +207,8 @@ export default function Studio() {
   const [maskSize, setMaskSize] = useState<{ width: number; height: number } | null>(null);
   const [maskReady, setMaskReady] = useState(false);
   const [maskBusy, setMaskBusy] = useState(false);
+  /** true when what is on screen came back from the archive, not from a new print. */
+  const [restored, setRestored] = useState(false);
 
   /* No key means the browser does the work: same studio, zero running costs. */
   const local = !status?.configured;
@@ -207,16 +221,74 @@ export default function Studio() {
   const inputRef = useRef<HTMLInputElement>(null);
   const sourceRef = useRef<Prepared | null>(null);
   const generatedRef = useRef<Generated | null>(null);
+  const cartoonRef = useRef<Generated | null>(null);
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetch("/api/bwslab/status")
+    fetch("/api/bwslab/status?scope=lab")
       .then((response) => (response.ok ? response.json() : null))
       .then((value: Status | null) => {
         if (alive && value) setStatus(value);
       })
       .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  /*
+   * The last print of this press, read back from IndexedDB. One generation a day
+   * means a reload must not cost the day: the image, the input it came from and
+   * the style that produced it come back without asking the model anything.
+   */
+  useEffect(() => {
+    let alive = true;
+
+    void loadPrint("lab").then(async (stored) => {
+      if (!alive || !stored) return;
+
+      const result: Generated = {
+        url: URL.createObjectURL(stored.result),
+        width: stored.resultWidth,
+        height: stored.resultHeight,
+        ms: stored.ms,
+        fileName: stored.fileName,
+      };
+
+      if (stored.source && !sourceRef.current) {
+        const file = new File([stored.source], "stencil-input.jpg", { type: stored.source.type || "image/jpeg" });
+        const url = URL.createObjectURL(file);
+        const size = await loadSize(url).catch(() => ({ width: 0, height: 0 }));
+        const prepared: Prepared = {
+          file,
+          url,
+          width: size.width,
+          height: size.height,
+          name: "Ultimo caricamento",
+          bytes: file.size,
+        };
+        if (!alive) {
+          URL.revokeObjectURL(url);
+          URL.revokeObjectURL(result.url);
+          return;
+        }
+        sourceRef.current = prepared;
+        setSource(prepared);
+      }
+
+      generatedRef.current = result;
+      setGenerated(result);
+
+      const savedStyle = stored.params.style;
+      if (typeof savedStyle === "string" && STENCIL_STYLES.some((entry) => entry.id === savedStyle)) {
+        setStyle(savedStyle as StencilStyle);
+      }
+
+      setRestored(true);
+      setPhase("done");
+    });
+
     return () => {
       alive = false;
     };
@@ -240,19 +312,24 @@ export default function Studio() {
       abortRef.current?.abort();
       if (sourceRef.current) URL.revokeObjectURL(sourceRef.current.url);
       if (generatedRef.current) URL.revokeObjectURL(generatedRef.current.url);
+      if (cartoonRef.current) URL.revokeObjectURL(cartoonRef.current.url);
     };
   }, []);
 
   const accept = useCallback(async (file: File) => {
     setError(null);
+    setRestored(false);
     setPreparing(true);
     try {
       const prepared = await prepare(file);
       if (sourceRef.current) URL.revokeObjectURL(sourceRef.current.url);
       if (generatedRef.current) URL.revokeObjectURL(generatedRef.current.url);
+      if (cartoonRef.current) URL.revokeObjectURL(cartoonRef.current.url);
       generatedRef.current = null;
+      cartoonRef.current = null;
       sourceRef.current = prepared;
       setGenerated(null);
+      setCartoon(null);
       setSource(prepared);
       setPhase("ready");
       setSplit(50);
@@ -283,11 +360,22 @@ export default function Studio() {
         generatedRef.current = null;
         setGenerated(null);
       }
+      if (cartoonRef.current) {
+        URL.revokeObjectURL(cartoonRef.current.url);
+        cartoonRef.current = null;
+        setCartoon(null);
+      }
+
+      setRestored(false);
 
       const controller = new AbortController();
       abortRef.current = controller;
       const timeout = window.setTimeout(() => controller.abort(), CLIENT_TIMEOUT_MS);
       const started = performance.now();
+
+      /* What produced the print, kept next to it so the reload can show both. */
+      let cartoonBlob: Blob | undefined;
+      let attemptIdUsed: string | null = null;
 
       try {
         let blob: Blob;
@@ -313,10 +401,21 @@ export default function Studio() {
           const body = new FormData();
           body.append("image", current.file);
 
+          /*
+           * The id stays with the attempt until an image comes back: a retry
+           * after a timeout sends the same one, so the server hands over the
+           * print it already made instead of charging a second slot. While the
+           * first generation is still running the API answers 409, not a second
+           * print.
+           */
+          const requestId = startAttempt("lab");
+          attemptIdUsed = requestId;
+
           const response = await fetch("/api/bwslab/transform", {
             method: "POST",
             body,
             signal: controller.signal,
+            headers: { "X-Stencil-Request-Id": requestId },
           });
 
           if (!response.ok) {
@@ -325,6 +424,36 @@ export default function Studio() {
           }
 
           blob = await response.blob();
+          finishAttempt("lab");
+
+          /*
+           * One paid generation, two prints: the stencil comes from the model,
+           * the cartoon is rendered here from the original. No second call, so
+           * the other version cannot cost a slot.
+           */
+          try {
+            const bitmap = await createImageBitmap(current.file);
+            try {
+              const plain = await renderStencil(bitmap, { style: "cartoon" });
+              const cartoonUrl = URL.createObjectURL(plain.blob);
+              const cartoonSize = await loadSize(cartoonUrl);
+              const plate: Generated = {
+                url: cartoonUrl,
+                width: cartoonSize.width,
+                height: cartoonSize.height,
+                ms: Math.round(performance.now() - started),
+                fileName: `stencil-lab-cartoon-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, "-")}.png`,
+              };
+              cartoonRef.current = plate;
+              cartoonBlob = plain.blob;
+              setCartoon(plate);
+            } finally {
+              bitmap.close();
+            }
+          } catch {
+            /* The stencil is the product: a failed second print must not sink it. */
+            setCartoon(null);
+          }
         }
 
         const url = URL.createObjectURL(blob);
@@ -341,6 +470,24 @@ export default function Studio() {
         setGenerated(next);
         setPhase("done");
         setSplit(50);
+
+        /*
+         * Written as soon as the image exists: a reload after this point finds
+         * it instead of asking the model for a second one.
+         */
+        void savePrint({
+          scope: "lab",
+          at: Date.now(),
+          requestId: attemptIdUsed,
+          params: { style: activeStyle, engine: local ? "local" : "remote" },
+          result: blob,
+          resultWidth: size.width,
+          resultHeight: size.height,
+          fileName: next.fileName,
+          ms: next.ms,
+          source: current.file,
+          ...(cartoonBlob ? { cartoon: cartoonBlob } : {}),
+        });
       } catch (transformError) {
         setError(messageFor(transformError));
         setPhase("ready");
@@ -382,9 +529,13 @@ export default function Studio() {
   }, [mask]);
 
   const reset = useCallback(() => {
+    /* A new start is also a decision to forget the old print. */
+    void clearPrint("lab");
+    setRestored(false);
     abortRef.current?.abort();
     if (sourceRef.current) URL.revokeObjectURL(sourceRef.current.url);
     if (generatedRef.current) URL.revokeObjectURL(generatedRef.current.url);
+    if (cartoonRef.current) URL.revokeObjectURL(cartoonRef.current.url);
     sourceRef.current = null;
     generatedRef.current = null;
     setSource(null);
@@ -437,13 +588,18 @@ export default function Studio() {
         <header className={cx("flex flex-wrap items-end justify-between gap-6 pb-6", styles.hairlineBottom)}>
           <div>
             <h1 className={styles.wordmark}>Stencil Lab</h1>
-            <p className={cx(styles.measure, "mt-3")}>One image. One style.</p>
+            <p className={cx(styles.measure, "mt-3")}>One image. Two prints.</p>
           </div>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
+            {status?.budget && status.budget.cap > 0 ? (
+              <span className={styles.micro}>
+                {status.budget.remaining} di {status.budget.cap} generazioni oggi
+              </span>
+            ) : null}
             <span className={styles.micro}>{local ? "1600 px" : (status?.resolution ?? "1K")}</span>
             <span className={styles.micro}>{modelLabel}</span>
             <Link href="/" className={styles.backLink}>
-              ← bleachwears
+              <Icon name="arrowLeft" size={14} /> bleachwears
             </Link>
           </div>
         </header>
@@ -455,7 +611,6 @@ export default function Studio() {
                 className={styles.dropzone}
                 role="button"
                 tabIndex={0}
-                aria-label="Carica immagine"
                 data-dragging={dragging}
                 data-busy={preparing}
                 onClick={() => inputRef.current?.click()}
@@ -516,6 +671,11 @@ export default function Studio() {
 
             {phase === "done" && generated ? (
               <figure className="mt-6">
+                {restored ? (
+                  <p className={cx(styles.micro, "mb-3 leading-relaxed")}>
+                    Ripresa da questo browser: è l&apos;ultima stampa della pressa, nessuna nuova generazione.
+                  </p>
+                ) : null}
                 <div
                   className={cx(styles.compare, "mx-auto")}
                   style={{
@@ -553,6 +713,28 @@ export default function Studio() {
                   <span className={cx(styles.micro, styles.numeric)}>
                     {(generated.ms / 1000).toFixed(1)} s · run {run}
                   </span>
+                </figcaption>
+              </figure>
+            ) : null}
+
+            {!local && cartoon ? (
+              <figure className="mt-6">
+                <div className={cx(styles.canvasPlate, "relative")}>
+                  <img src={cartoon.url} alt="Versione cartoon ricavata dall'originale" />
+                  <span className={styles.plateTag}>Cartoon · dall&apos;originale</span>
+                </div>
+                <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-3">
+                  <span className={cx(styles.micro, "max-w-[42ch] leading-relaxed")}>
+                    Seconda stampa della stessa generazione: la ricava il motore locale, quindi non
+                    consuma un altro gettone.
+                  </span>
+                  <a
+                    className={cx(styles.btn, styles.btnGhost)}
+                    href={cartoon.url}
+                    download={cartoon.fileName}
+                  >
+                    Scarica cartoon
+                  </a>
                 </figcaption>
               </figure>
             ) : null}
@@ -751,6 +933,8 @@ export default function Studio() {
           ref={inputRef}
           type="file"
           accept="image/jpeg,image/png,image/webp"
+          aria-label="Carica immagine"
+          tabIndex={-1}
           style={{ position: "absolute", width: 1, height: 1, opacity: 0, pointerEvents: "none" }}
           onChange={(event) => {
             const file = event.target.files?.[0];
@@ -760,7 +944,7 @@ export default function Studio() {
         />
 
         <footer className={cx("flex flex-wrap items-center justify-between gap-3 pt-5", styles.hairlineTop)}>
-          <span className={styles.micro}>Elaborata in memoria · mai salvata</span>
+          <span className={styles.micro}>Ultima stampa salvata in questo browser</span>
           <span className={styles.micro}>Incisione sul dispositivo</span>
         </footer>
       </div>

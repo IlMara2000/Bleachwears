@@ -1,10 +1,11 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
+import sharp from "sharp";
 
 const root = new URL("../", import.meta.url);
 
-test("is configured as a Vercel-compatible Next.js app", async () => {
+test("is configured as a Next.js app deployable on Vercel or Cloudflare", async () => {
   const [packageJson, page, layout] = await Promise.all([
     readFile(new URL("package.json", root), "utf8"),
     readFile(new URL("app/page.tsx", root), "utf8"),
@@ -13,7 +14,8 @@ test("is configured as a Vercel-compatible Next.js app", async () => {
 
   assert.match(packageJson, /"build": "next build"/);
   assert.match(packageJson, /"@supabase\/supabase-js": "2\.112\.0"/);
-  assert.doesNotMatch(packageJson, /vinext|wrangler|drizzle-orm/);
+  assert.doesNotMatch(packageJson, /vinext|drizzle-orm/);
+  assert.match(packageJson, /@opennextjs\/cloudflare/);
   assert.match(page, /BleachwearsApp/);
   assert.match(layout, /Bleachwears — Custom streetwear/);
 });
@@ -134,6 +136,131 @@ test("creates and verifies card payments on the server only", async () => {
   assert.doesNotMatch(app, /STRIPE_SECRET_KEY|api\.stripe\.com/);
 });
 
+// Legge dimensioni e presenza del canale alpha dall'header IHDR, senza dipendenze.
+function pngInfo(buffer) {
+  assert.equal(buffer.subarray(0, 8).toString("hex"), "89504e470d0a1a0a", "non è un PNG");
+  assert.equal(buffer.subarray(12, 16).toString("ascii"), "IHDR");
+  const colorType = buffer[25];
+  return {
+    width: buffer.readUInt32BE(16),
+    height: buffer.readUInt32BE(20),
+    hasAlpha: colorType === 4 || colorType === 6,
+  };
+}
+
+test("ships icons and a social card at the sizes and opacity the platforms require", async () => {
+  const expected = [
+    // iOS e le icone maskable non gestiscono la trasparenza: devono essere opache.
+    ["favicon.png", 64, 64, true],
+    ["logo.png", 512, 512, true],
+    ["icon-192.png", 192, 192, true],
+    ["icon-512.png", 512, 512, true],
+    ["apple-touch-icon.png", 180, 180, false],
+    ["icon-512-maskable.png", 512, 512, false],
+    ["og.png", 1200, 630, false],
+  ];
+
+  for (const [name, width, height, hasAlpha] of expected) {
+    const info = pngInfo(await readFile(new URL(`public/${name}`, root)));
+    assert.equal(info.width, width, `${name}: larghezza`);
+    assert.equal(info.height, height, `${name}: altezza`);
+    assert.equal(info.hasAlpha, hasAlpha, `${name}: canale alpha`);
+  }
+
+  /* Le misure dichiarate nel manifest devono combaciare con i file, o il browser scarta l'icona. */
+  const manifest = JSON.parse(await readFile(new URL("public/manifest.webmanifest", root), "utf8"));
+  for (const icon of manifest.icons) {
+    const info = pngInfo(await readFile(new URL(`public/${icon.src.replace(/^\//, "")}`, root)));
+    assert.equal(`${info.width}x${info.height}`, icon.sizes, `${icon.src}: sizes del manifest`);
+  }
+});
+
+const INK_BACKGROUND = [0x17, 0x1a, 0x1c];
+
+// Quanto spazio occupa davvero il marchio: su fondo trasparente conta l'alpha,
+// sulle icone opache conta la distanza dal colore di fondo.
+async function markShape(buffer, transparent) {
+  const { data, info } = await sharp(buffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let minX = info.width;
+  let minY = info.height;
+  let maxX = -1;
+  let maxY = -1;
+  let ink = 0;
+
+  for (let y = 0; y < info.height; y += 1) {
+    for (let x = 0; x < info.width; x += 1) {
+      const offset = (y * info.width + x) * 4;
+      const isInk = transparent
+        ? data[offset + 3] > 200
+        : Math.abs(data[offset] - INK_BACKGROUND[0]) +
+            Math.abs(data[offset + 1] - INK_BACKGROUND[1]) +
+            Math.abs(data[offset + 2] - INK_BACKGROUND[2]) > 48;
+      if (!isInk) continue;
+      ink += 1;
+      if (x < minX) minX = x;
+      if (y < minY) minY = y;
+      if (x > maxX) maxX = x;
+      if (y > maxY) maxY = y;
+    }
+  }
+
+  assert.ok(maxX >= 0, "icona vuota: nessun pixel di marchio");
+  return {
+    widthFill: (maxX - minX + 1) / info.width,
+    coverage: ink / (info.width * info.height),
+  };
+}
+
+test("keeps the mark big enough to read inside the small icons", async () => {
+  /*
+   * Soglie volutamente larghe: servono a intercettare un marchio rimpicciolito
+   * per sbaglio (margini sbagliati, sorgente diverso), non a fissare il disegno.
+   * Le icone opache stanno più basse perché il contenuto è dentro la zona sicura.
+   */
+  const cases = [
+    ["favicon.png", true, 0.92, 0.42],
+    ["logo.png", true, 0.9, 0.42],
+    ["icon-192.png", true, 0.92, 0.42],
+    ["icon-512.png", true, 0.92, 0.42],
+    ["apple-touch-icon.png", false, 0.7, 0.24],
+    ["icon-512-maskable.png", false, 0.72, 0.26],
+    ["og.png", false, 0.7, 0.05],
+  ];
+
+  for (const [name, transparent, minWidthFill, minCoverage] of cases) {
+    const shape = await markShape(await readFile(new URL(`public/${name}`, root)), transparent);
+    assert.ok(
+      shape.widthFill >= minWidthFill,
+      `${name}: il marchio copre solo ${(shape.widthFill * 100).toFixed(1)}% della larghezza`
+    );
+    assert.ok(
+      shape.coverage >= minCoverage,
+      `${name}: inchiostro al ${(shape.coverage * 100).toFixed(1)}% dell'area`
+    );
+  }
+});
+
+test("answers 503 from both press endpoints before spending a generation", async () => {
+  /* I due endpoint non condividono il modulo, quindi il patto si controlla qui. */
+  for (const path of ["app/api/bwslab/edit/route.ts", "app/api/bwslab/transform/route.ts"]) {
+    const source = await readFile(new URL(path, root), "utf8");
+    const guard = source.indexOf("if (!isConfigured())");
+
+    assert.ok(guard > 0, `${path}: manca il controllo della configurazione`);
+    assert.match(source, /status: 503/, `${path}: la configurazione mancante non è un 503`);
+    assert.match(
+      source,
+      /Il generatore non è configurato su questo deploy: manca la chiave del provider\./,
+      `${path}: il messaggio non dice all'utente cosa manca`,
+    );
+    /* Il controllo deve precedere rate limit e generazione: nessun lavoro sprecato. */
+    assert.ok(
+      guard < source.indexOf("takeToken("),
+      `${path}: il controllo arriva dopo il rate limit`,
+    );
+  }
+});
+
 test("renders the legal pages with shipping data from the shared catalog", async () => {
   const [terms, shipping, privacy] = await Promise.all([
     readFile(new URL("app/legale/termini/page.tsx", root), "utf8"),
@@ -148,4 +275,74 @@ test("renders the legal pages with shipping data from the shared catalog", async
   assert.match(privacy, /Titolare del trattamento/);
   assert.match(privacy, /art\. 6\.1\.b GDPR/);
   assert.match(privacy, /Cookie/);
+});
+
+test("counts one generation a day and gives the slot back when it fails", async () => {
+  const budget = await readFile(new URL("lib/stencil/budget.ts", root), "utf8");
+
+  /* Un provider locale non costa: solo quelli a pagamento hanno un default. */
+  assert.match(budget, /activeProvider\(\) === "local" \? 0 : 1/, "il tetto di default non è una generazione al giorno");
+  assert.match(budget, /refund\(\): Promise<void>/, "la prenotazione non sa restituire il gettone");
+  /* L'ammissione condivisa deve essere atomica: controllo e incremento insieme. */
+  assert.match(budget, /CLAIM_SCRIPT/, "manca lo script Lua che ammette a colpo sicuro");
+  assert.match(budget, /if used >= cap then/, "lo script non confronta con il tetto");
+  assert.match(budget, /\[\s*"EVAL",\s*CLAIM_SCRIPT/, "lo script non viene eseguito sul contatore condiviso");
+  /* La prenotazione deve poter scadere da sola: è la rete per la funzione uccisa. */
+  assert.match(budget, /export const LEASE_MS/, "una prenotazione senza scadenza resta addebitata per sempre");
+  assert.match(budget, /ZRANGEBYSCORE/, "nessuno script recupera le prenotazioni scadute");
+  assert.match(budget, /confirm\(\): Promise<void>/, "una generazione riuscita non può confermare il gettone");
+  assert.doesNotMatch(budget, /await refund\(\);\n\s*return \{ allowed: false/, "il rifiuto torna a rimediare con un rollback");
+  /* Il rimborso deve colpire il giorno della prenotazione, non quello del guasto. */
+  assert.doesNotMatch(budget, /dayKey\(Date\.now\(\)\)/, "il rimborso usa la data del momento: a cavallo della mezzanotte regala un gettone");
+  assert.match(budget, /DECR/, "il contatore condiviso non sa scendere");
+  assert.match(budget, /Math\.max\(0, entry\.count - 1\)/, "il contatore in memoria può andare sotto zero");
+
+  for (const path of ["app/api/bwslab/edit/route.ts", "app/api/bwslab/transform/route.ts"]) {
+    const source = await readFile(new URL(path, root), "utf8");
+    const failure = source.indexOf("} catch (error)");
+
+    assert.ok(failure > 0, `${path}: manca il ramo di errore`);
+    assert.ok(
+      source.indexOf("reservation.refund()", failure) > failure,
+      `${path}: una generazione fallita resta conteggiata e costa`,
+    );
+  }
+});
+
+test("reuses a repeated request before spending a generation", async () => {
+  for (const path of ["app/api/bwslab/edit/route.ts", "app/api/bwslab/transform/route.ts"]) {
+    const source = await readFile(new URL(path, root), "utf8");
+    const claim = source.indexOf("claimRequest(requestId)");
+
+    assert.ok(claim > 0, `${path}: non legge l'identificativo della richiesta`);
+    assert.ok(claim < source.indexOf("takeToken("), `${path}: il riuso arriva dopo il rate limit`);
+    assert.ok(
+      claim < source.indexOf("reserveGeneration("),
+      `${path}: il riuso arriva dopo la prenotazione, quindi costa un gettone`,
+    );
+    assert.ok(source.indexOf("completeRequest(") > claim, `${path}: non conserva il risultato per il retry`);
+    assert.ok(source.indexOf("failRequest(requestId)") > claim, `${path}: un errore non libera l'identificativo`);
+  }
+});
+
+test("charges each press page to its own counter and prints both versions", async () => {
+  const [transform, edit, status, studio] = await Promise.all([
+    readFile(new URL("app/api/bwslab/transform/route.ts", root), "utf8"),
+    readFile(new URL("app/api/bwslab/edit/route.ts", root), "utf8"),
+    readFile(new URL("app/api/bwslab/status/route.ts", root), "utf8"),
+    readFile(new URL("app/bwslab/Studio.tsx", root), "utf8"),
+  ]);
+
+  assert.match(transform, /reserveGeneration\("lab"\)/, "il laboratorio attinge al contatore della pressa");
+  assert.match(edit, /reserveGeneration\("prompt"\)/, "la pressa attinge al contatore del laboratorio");
+  assert.match(status, /searchParams\.get\("scope"\)/, "lo stato non distingue le due pagine");
+
+  /* Una sola chiamata al modello, la versione cartoon la stampa il motore locale. */
+  assert.match(studio, /style: "cartoon"/, "il laboratorio non produce la seconda versione");
+  assert.match(studio, /Scarica cartoon/, "la seconda versione non è scaricabile");
+  assert.equal(
+    (studio.match(/fetch\("\/api\/bwslab\/transform"/g) ?? []).length,
+    1,
+    "il laboratorio fa più di una chiamata al modello",
+  );
 });

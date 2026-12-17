@@ -84,18 +84,6 @@ button:disabled {
   padding: 0.35rem 0.5rem;
 }
 
-.grid-mark {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  flex: 0 0 auto;
-}
-
-.grid-mark i {
-  display: block;
-}
-
 .primary-nav {
   display: flex;
   align-items: center;
@@ -747,10 +735,6 @@ button:disabled {
   text-align: center;
 }
 
-.empty-catalog > span {
-  font-size: 3rem;
-}
-
 .empty-catalog h2 {
   margin: 1rem 0 0.5rem;
 }
@@ -1037,12 +1021,6 @@ button:disabled {
   width: 54px;
   height: 54px;
   display: block;
-  background: var(--ink-soft);
-  clip-path: polygon(30% 3%, 43% 12%, 57% 12%, 70% 3%, 100% 27%, 82% 43%, 73% 34%, 76% 100%, 24% 100%, 27% 34%, 18% 43%, 0 27%);
-}
-
-.hoodie-icon {
-  clip-path: polygon(32% 16%, 40% 2%, 60% 2%, 68% 16%, 100% 34%, 84% 50%, 74% 41%, 77% 100%, 23% 100%, 26% 41%, 16% 50%, 0 34%);
 }
 
 .color-options {
@@ -1366,7 +1344,7 @@ button:disabled {
   line-height: 1.5;
 }
 
-.footer-card > div:last-child {
+.footer-card > div:nth-of-type(2) {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -1375,7 +1353,7 @@ button:disabled {
   font-size: 0.7rem;
 }
 
-.footer-card > div:last-child button {
+.footer-card > div:nth-of-type(2) button {
   min-height: 44px;
   padding: 0.55rem 0.75rem;
 }
@@ -1446,12 +1424,9 @@ button:disabled {
   text-align: center;
 }
 
-.cart-empty .grid-mark {
+.cart-empty .brand-mark {
   width: 66px;
   height: 66px;
-  gap: 5px;
-  border-radius: 20px;
-  padding: 7px;
 }
 
 .cart-empty p {
@@ -1654,26 +1629,11 @@ body {
   transform: rotate(-1.4deg);
 }
 
-.grid-mark {
-  border: 2px solid var(--ink);
-  border-radius: 2px;
-  padding: 3px;
-  gap: 2px;
-  background: var(--acid);
-}
-
-.grid-mark i {
-  border-radius: 0;
-  background: var(--ink);
-}
-
-.grid-mark i:nth-child(1) {
-  background: var(--hot);
-}
-
-.grid-mark i:nth-child(4) {
-  border: 2px solid var(--ink);
-  background: transparent;
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  object-fit: contain;
 }
 
 .primary-nav {
@@ -2506,7 +2466,7 @@ strong {
   color: rgb(252 247 236 / 72%);
 }
 
-.footer-card > div:last-child span {
+.footer-card > div:nth-of-type(2) span {
   font-family: var(--font-mono);
   font-size: 0.62rem;
   letter-spacing: 0.06em;
@@ -2514,7 +2474,7 @@ strong {
   color: rgb(252 247 236 / 62%);
 }
 
-.footer-card > div:last-child button {
+.footer-card > div:nth-of-type(2) button {
   border: 2px solid var(--surface);
   border-radius: 0;
   background: transparent;
@@ -2526,7 +2486,7 @@ strong {
   text-transform: uppercase;
 }
 
-.footer-card > div:last-child button:hover {
+.footer-card > div:nth-of-type(2) button:hover {
   border-color: var(--ink);
   background: var(--acid);
   color: var(--ink);
@@ -2705,7 +2665,7 @@ strong {
     font-size: 0.94rem;
   }
 
-  .grid-mark {
+  .brand-mark {
     width: 31px;
     height: 31px;
   }
@@ -2938,7 +2898,7 @@ strong {
     grid-row: auto;
   }
 
-  .footer-card > div:last-child {
+  .footer-card > div:nth-of-type(2) {
     align-items: flex-start;
     justify-content: space-between;
   }
@@ -3101,10 +3061,9 @@ strong {
     min-height: max(185px, calc(100dvh - 140px));
   }
 
-  .cart-empty .grid-mark {
+  .cart-empty .brand-mark {
     width: 56px;
     height: 56px;
-    border-radius: 17px;
   }
 
   .cart-empty p {
@@ -3197,10 +3156,6 @@ strong {
     border-width: 3px;
     border-radius: 4px;
     box-shadow: 4px 4px 0 var(--ink);
-  }
-
-  .grid-mark {
-    border-radius: 2px;
   }
 
   .home-screen::before {
@@ -3556,6 +3511,11 @@ p {
 .social-grid :is(a, button):nth-child(4) {
   background: var(--cyan);
   color: var(--surface);
+}
+
+/* Sulle tessere colorate il testo chiaro non regge anche l'opacità del 92%. */
+.social-grid :is(a, button):not(:first-child) small {
+  opacity: 1;
 }
 
 .social-grid :is(a, button):hover {
@@ -3975,8 +3935,13 @@ p {
   color: var(--paper);
 }
 
+.home-board .process-card .section-kicker {
+  color: var(--acid);
+}
+
 .home-board .process-card ol li {
   border-color: rgb(245 237 222 / 26%);
+  background: rgb(245 237 222 / 10%);
 }
 
 .home-board .process-card ol li span {
@@ -3996,6 +3961,10 @@ p {
   color: var(--paper);
 }
 
+.home-board .craft-card .section-kicker {
+  color: var(--paper);
+}
+
 .home-board .craft-card blockquote {
   margin: 0.6rem 0 1rem;
   font-family: var(--font-display);
@@ -4008,6 +3977,7 @@ p {
 
 .home-board .craft-card > div span {
   border: 2px solid var(--paper);
+  background: transparent;
   color: var(--paper);
 }
 
@@ -4020,6 +3990,8 @@ p {
   color: var(--ink);
 }
 
+.home-board .newsletter-card .section-kicker,
+.home-board .newsletter-card p,
 .home-board .newsletter-card form label,
 .home-board .newsletter-card small {
   color: rgb(20 23 31 / 78%);
@@ -6819,6 +6791,7 @@ p {
 
 .legal-body a {
   color: var(--ink);
+  text-decoration: underline;
   text-decoration-color: var(--hot);
   text-decoration-thickness: 2px;
   text-underline-offset: 2px;
@@ -7011,5 +6984,144 @@ p {
   .sheet-scrim,
   .product-sheet {
     animation: none;
+  }
+}
+
+/* ============================================================
+   PAGINA PRODOTTO · /prodotti/[slug]
+   Un documento a sé, con gli stessi pezzi del negozio: barra in
+   vetro, scheda del pezzo in argilla e piè di pagina chiaro.
+   Qui la scheda è nel flusso della pagina, non in un modale.
+   ============================================================ */
+
+.product-page .product-sheet {
+  margin: 0 auto;
+  max-height: none;
+  overflow: visible;
+  animation: none;
+}
+
+.sheet-title-row h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.2vw, 3.4rem);
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+a.brand-button,
+a.bag-button,
+a.sheet-cta {
+  text-decoration: none;
+}
+
+.primary-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  border: 2px solid transparent;
+  padding: 0.55rem 0.85rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    color 180ms var(--ease),
+    background 180ms var(--ease),
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease);
+}
+
+.primary-nav a:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+  background: var(--acid-soft);
+}
+
+.primary-nav a.is-current {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--acid);
+  box-shadow: 3px 3px 0 var(--hot);
+}
+
+.product-page-press {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--hot);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.product-page-press:hover {
+  color: var(--hot);
+}
+
+.footer-card > div:nth-of-type(2) a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 0.75rem;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.footer-card > div:nth-of-type(2) a:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
+.mobile-dock a {
+  min-height: 52px;
+  display: grid;
+  place-items: center;
+  gap: 0.12rem;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.mobile-dock a > span {
+  display: grid;
+  place-items: center;
+  line-height: 0;
+}
+
+.mobile-dock a.is-current {
+  border-color: var(--ink);
+  background: var(--acid);
+  color: var(--ink);
+}
+
+@media (max-width: 1080px) {
+  .product-page .product-sheet {
+    max-height: none;
   }
 }
