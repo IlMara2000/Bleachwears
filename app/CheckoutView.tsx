@@ -1,9 +1,9 @@
 "use client";
 
+import { FREE_SHIPPING_FROM, freeShippingGap } from "@/lib/shop/catalog";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
-import { FREE_SHIPPING_FROM, SHIPPING_METHODS, computeTotals, freeShippingGap, money, shippingCost } from "@/lib/shop/catalog";
+import { SHIPPING_METHODS, computeTotals, money, shippingCost } from "@/lib/shop/catalog";
 import { SELLER } from "@/lib/shop/business";
-import { Icon } from "./ui/Icon";
 
 export type CheckoutItem = {
   id: string;
@@ -345,7 +345,7 @@ export function CheckoutView({
           {STEPS.map((label, index) => (
             <li key={label} className={index === step ? "is-current" : index < step ? "is-done" : ""}>
               <button type="button" onClick={() => (index < step ? setStep(index) : next())} disabled={index > step}>
-                <span>{index < step ? <Icon name="check" size={14} /> : index + 1}</span>
+                <span>{index < step ? "✓" : index + 1}</span>
                 {label}
               </button>
             </li>
@@ -503,7 +503,7 @@ export function CheckoutView({
 
               <button type="submit" className="checkout-submit" disabled={sending}>
                 <span>{sending ? "Invio in corso…" : "Conferma l’ordine"}</span>
-                <span aria-hidden="true">{sending ? "…" : <Icon name="arrowRight" size={18} />}</span>
+                <span aria-hidden="true">{sending ? "…" : "→"}</span>
               </button>
               <p className="field-helper">
                 Nessun addebito automatico: ricevi conferma con riferimento ordine e tempi di lavorazione.
@@ -519,7 +519,7 @@ export function CheckoutView({
             </button>
             {step < STEPS.length - 1 && (
               <button type="button" className="solid-action" onClick={next}>
-                Continua <Icon name="arrowRight" size={16} />
+                Continua <span aria-hidden="true">→</span>
               </button>
             )}
           </div>
@@ -538,7 +538,7 @@ export function CheckoutView({
                   <small>{item.size ? `Taglia ${item.size} · ` : ""}{item.detail}</small>
                 </div>
                 <b>{money(item.price * (item.quantity ?? 1))}</b>
-                <button type="button" onClick={() => onRemove(item.id)} aria-label={`Rimuovi ${item.name}`}><Icon name="close" size={16} /></button>
+                <button type="button" onClick={() => onRemove(item.id)} aria-label={`Rimuovi ${item.name}`}>×</button>
               </li>
             ))}
           </ul>
