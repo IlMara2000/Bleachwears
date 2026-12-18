@@ -38,7 +38,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   if (!product) return {};
 
   const title = `${product.name} — ${product.kind} | BLEACHWEAR`;
-  const description = `${product.name}, ${product.kind.toLowerCase()} dipinta a mano. ${product.technique ?? ""} ${product.status}. ${money(product.price)}, spedizione dall'Italia.`.trim();
+  const description = `${product.name}: ${product.kind.toLowerCase()}, lavorazione a mano in Italia. Disponibilità: ${product.status}. ${money(product.price)}.`;
 
   return {
     title,
@@ -128,8 +128,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
                   <span className="sheet-price">{money(product.price)}</span>
                 </div>
                 <p className="sheet-lead">
-                  {product.kind} dipinto a mano con acrilico. Parte da un disegno e finisce diverso da ogni altro:
-                  nessuna stampa, nessun reprint, nessuna copia identica.
+                  {product.kind} · {product.technique ?? "Acrilico a mano"}. Ogni pezzo parte da un disegno e finisce
+                  diverso da ogni altro: nessuna stampa, nessun reprint.
                 </p>
 
                 <dl className="sheet-specs">

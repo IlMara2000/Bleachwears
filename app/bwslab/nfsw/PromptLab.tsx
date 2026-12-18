@@ -415,7 +415,7 @@ export default function PromptLab() {
         <header className={cx("flex flex-wrap items-end justify-between gap-6 pb-6", styles.hairlineBottom)}>
           <div>
             <h1 className={styles.wordmark}>Prompt Press</h1>
-            <p className={cx(styles.measure, "mt-3")}>One image. Your words.</p>
+            <p className={cx(styles.measure, "mt-3")}>Una foto, le tue parole.</p>
           </div>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             <span className={styles.micro}>Testo libero</span>
@@ -594,22 +594,8 @@ export default function PromptLab() {
               {status && !status.configured ? (
                 <div className={styles.notice}>
                   <p>
-                    <strong>Questa pressa non ha un modello collegato.</strong> Senza una chiave
-                    ogni richiesta risponde 503. Aggiungi una di queste configurazioni a{" "}
-                    <code className={styles.codeChip}>.env.local</code> e riavvia{" "}
-                    <code className={styles.codeChip}>npm run dev</code>:
-                    <br />· gratis, Qwen su Model Studio:{" "}
-                    <code className={styles.codeChip}>STENCIL_PRESS_PROVIDER=qwen</code> +{" "}
-                    <code className={styles.codeChip}>STENCIL_PRESS_API_KEY</code>
-                    <br />· gratis, Cloudflare Workers AI:{" "}
-                    <code className={styles.codeChip}>CLOUDFLARE_ACCOUNT_ID</code> +{" "}
-                    <code className={styles.codeChip}>CLOUDFLARE_API_TOKEN</code>
-                    <br />· a pagamento, Gemini:{" "}
-                    <code className={styles.codeChip}>STENCIL_PRESS_API_KEY</code> con{" "}
-                    <code className={styles.codeChip}>GEMINI_API_KEY</code>
-                    <br />· senza chiavi, sul tuo computer:{" "}
-                    <code className={styles.codeChip}>STENCIL_PROVIDER=local</code> con ComfyUI su{" "}
-                    <code className={styles.codeChip}>COMFYUI_URL</code>
+                    <strong>Questa pressa non ha un modello collegato.</strong> Senza una chiave ogni
+                    richiesta viene rifiutata: torna più tardi o usa Stencil Lab.
                   </p>
                 </div>
               ) : null}

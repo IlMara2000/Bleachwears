@@ -41,7 +41,7 @@ export function LegalShell({
 
       <footer className="legal-foot">
         <span>Fatto a mano in Italia · © 2026 BLEACHWEAR</span>
-        <Link href="/">bleachwears.vercel.app</Link>
+        <Link href="/">BLEACHWEAR</Link>
       </footer>
     </div>
   );

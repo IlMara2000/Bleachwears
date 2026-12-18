@@ -588,12 +588,12 @@ export default function Studio() {
         <header className={cx("flex flex-wrap items-end justify-between gap-6 pb-6", styles.hairlineBottom)}>
           <div>
             <h1 className={styles.wordmark}>Stencil Lab</h1>
-            <p className={cx(styles.measure, "mt-3")}>One image. Two prints.</p>
+            <p className={cx(styles.measure, "mt-3")}>Una foto, due stampe.</p>
           </div>
           <div className="flex flex-wrap items-center gap-4 sm:gap-6">
             {status?.budget && status.budget.cap > 0 ? (
               <span className={styles.micro}>
-                {status.budget.remaining} di {status.budget.cap} generazioni oggi
+                {status.budget.remaining} di {status.budget.cap} {status.budget.cap === 1 ? "generazione" : "generazioni"} oggi
               </span>
             ) : null}
             <span className={styles.micro}>{local ? "1600 px" : (status?.resolution ?? "1K")}</span>
@@ -744,8 +744,8 @@ export default function Studio() {
             {phase === "idle" ? (
               <div className="space-y-6">
                 <p className={styles.lead}>
-                  Una fotografia entra, un&apos;illustrazione serigrafica esce: nero piatto, luce dura,
-                  nessun colore, nessun filtro. Il soggetto mantiene la sua faccia.
+                  Una fotografia entra, un&apos;illustrazione stencil esce: nero piatto, luce dura,
+                  nessun colore, nessun filtro. Il soggetto resta riconoscibile.
                 </p>
                 <ol className={styles.stepList}>
                   <li>
@@ -754,7 +754,7 @@ export default function Studio() {
                   </li>
                   <li>
                     <span>02</span>
-                    <p>Premi trasforma. Il modello legge la luce e la ridisegna a inchiostro.</p>
+                    <p>Premi Trasforma. Il modello legge la luce e la ridisegna a inchiostro.</p>
                   </li>
                   <li>
                     <span>03</span>
@@ -855,7 +855,7 @@ export default function Studio() {
                 <p className={cx(styles.micro, "leading-relaxed")}>
                   {local
                     ? "Pochi secondi: la foto viene letta e stampata qui, senza uscire dal browser."
-                    : "Una generazione richiede di solito 15–40 secondi. Nulla viene salvato."}
+                    : "Una generazione richiede di solito 15–40 secondi. L&apos;ultima stampa resta in questo browser."}
                 </p>
               </div>
             ) : null}
@@ -911,7 +911,7 @@ export default function Studio() {
                   </div>
                 </div>
                 <p className={cx(styles.micro, "leading-relaxed")}>
-                  Stessa foto, taglio nuovo: ogni run è un&apos;interpretazione, mai la copia della precedente.
+                  Stessa foto, taglio nuovo: ogni stampa è un&apos;interpretazione, mai la copia della precedente.
                 </p>
               </div>
             ) : null}

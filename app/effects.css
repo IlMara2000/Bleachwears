@@ -2450,3 +2450,27 @@ p {
 .ticker-strip .ticker-group b {
   color: var(--bw-black);
 }
+
+/* filtro attivo: il conteggio era osso sul fondo osso */
+.rail-filters button.is-selected b {
+  color: var(--bw-black);
+}
+
+/* passaggi del lab: il numero del passaggio attivo era nero su chip nero */
+.progress-pills button > span {
+  border: 1px solid var(--bw-line-strong);
+  border-radius: 2px;
+  background: transparent;
+}
+
+.progress-pills button.is-current > span {
+  border-color: var(--bw-black);
+  color: var(--bw-black);
+}
+
+@media (max-width: 680px) {
+  .progress-pills {
+    border: 1px solid var(--bw-line);
+    background: var(--bw-coal);
+  }
+}

@@ -21,9 +21,9 @@ const bodyFont = Archivo({
   fallback: ["Helvetica Neue", "Helvetica", "Arial", "sans-serif"],
 });
 
-const title = "BLEACHWEAR — Custom streetwear";
+const title = "BLEACHWEAR — Capi dipinti a mano";
 const description =
-  "BLEACHWEAR: drop artigianali e capi personalizzati con candeggina. Scegli una base, un segno e crea il tuo pezzo nel Custom Lab.";
+  "Capi dipinti a mano in Italia, uno per uno. Candeggina e acrilico su cotone, più il Custom Lab per comporre il tuo pezzo.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -51,7 +51,7 @@ export const metadata: Metadata = {
     locale: "it_IT",
     siteName: "BLEACHWEAR",
     url: "/",
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BLEACHWEAR — Custom streetwear" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "BLEACHWEAR — Capi dipinti a mano" }],
   },
   twitter: {
     card: "summary_large_image",

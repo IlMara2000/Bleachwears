@@ -16,7 +16,7 @@ test("is configured as a Next.js app deployable on Vercel or Cloudflare", async 
   assert.doesNotMatch(packageJson, /vinext|drizzle-orm/);
   assert.match(packageJson, /@opennextjs\/cloudflare/);
   assert.match(page, /BleachwearsApp/);
-  assert.match(layout, /BLEACHWEAR — Custom streetwear/);
+  assert.match(layout, /BLEACHWEAR — Capi dipinti a mano/);
 });
 
 test("ships the BLEACHWEAR bleach identity, installable assets and a safe Supabase catalog", async () => {
@@ -152,7 +152,7 @@ test("generates icons and the social card with the BLEACHWEAR name and sizes", a
 
   /* Le icone dichiarate nel manifest sono quelle generate, con le misure giuste. */
   const manifest = JSON.parse(manifestRaw);
-  assert.equal(manifest.name, "BLEACHWEAR — Custom streetwear");
+  assert.equal(manifest.name, "BLEACHWEAR — Capi dipinti a mano");
   assert.equal(manifest.theme_color, "#090909");
   assert.deepEqual(
     manifest.icons.map((entry) => [entry.src, entry.sizes]),
@@ -168,7 +168,7 @@ test("answers 503 from both press endpoints before spending a generation", async
   /* I due endpoint non condividono il modulo, quindi il patto si controlla qui. */
   for (const path of ["app/api/bwslab/edit/route.ts", "app/api/bwslab/transform/route.ts"]) {
     const source = await readFile(new URL(path, root), "utf8");
-    const guard = source.indexOf("if (!isConfigured())");
+    const guard = source.indexOf("if (!isConfigured(\"");
 
     assert.ok(guard > 0, `${path}: manca il controllo della configurazione`);
     assert.match(source, /status: 503/, `${path}: la configurazione mancante non è un 503`);
@@ -205,7 +205,7 @@ test("counts one generation a day and gives the slot back when it fails", async 
   const budget = await readFile(new URL("lib/stencil/budget.ts", root), "utf8");
 
   /* Un provider locale non costa: solo quelli a pagamento hanno un default. */
-  assert.match(budget, /activeProvider\(\) === "local" \? 0 : 1/, "il tetto di default non è una generazione al giorno");
+  assert.match(budget, /activeProvider\(scope\) === "local" \? 0 : 1/, "il tetto di default non è una generazione al giorno");
   assert.match(budget, /refund\(\): Promise<void>/, "la prenotazione non sa restituire il gettone");
   /* L'ammissione condivisa deve essere atomica: controllo e incremento insieme. */
   assert.match(budget, /CLAIM_SCRIPT/, "manca lo script Lua che ammette a colpo sicuro");

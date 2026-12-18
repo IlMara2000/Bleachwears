@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import type { ChangeEvent, CSSProperties, FormEvent } from "react";
+import type { ChangeEvent, CSSProperties } from "react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getSupabaseBrowserClient } from "@/lib/supabase/client";
 import type { ProductRow } from "@/lib/supabase/database.types";
@@ -123,7 +123,7 @@ const instagramReels = [
     kind: "Reel",
     date: "Ott 2026",
     title: "Ali e pugnale",
-    caption: "Ali e pugnale sul retro di una felpa: l’ultimo video uscito.",
+    caption: "Ali e pugnale sul retro di una felpa nera, dipinti a mano.",
     image: "/feed/reel-aquila.jpg",
   },
   {
@@ -505,7 +505,7 @@ export function BleachwearsApp() {
                 <b>BLEACHWEAR</b>
                 <i>candeggina su cotone</i>
                 <b>un pezzo alla volta</b>
-                <i>nessun reprint</i>
+                <i>dipinto dopo l’ordine</i>
                 <b>fatto a mano · italia</b>
                 <i>drop 01 / 2026</i>
               </span>
@@ -535,7 +535,6 @@ export function BleachwearsApp() {
           {view === "links" && (
             <BentoHome
               navigate={navigate}
-              notify={setToast}
               addToCart={addToCart}
               products={catalogProducts.slice(0, 3)}
               catalogSource={catalogSource}
@@ -547,8 +546,8 @@ export function BleachwearsApp() {
               <header className="drop-hero">
                 <div className="drop-hero-copy">
                   <span className="section-kicker">BLEACHWEAR — Drop 01 / 2026</span>
-                  <h1 id="shop-title">Capi diversi, per davvero.</h1>
-                  <p>Candeggina e acrilico, lavorati a mano pezzo per pezzo. Ogni reazione è diversa, e la differenza è il capo.</p>
+                  <h1 id="shop-title">Capi dipinti a mano, uno per uno.</h1>
+                  <p>Candeggina e acrilico, stesi a mano pezzo per pezzo. Ogni reazione cambia il risultato: il capo che arriva è solo tuo.</p>
                   <ul className="drop-facts">
                     <li><strong>{String(catalogProducts.length).padStart(2, "0")}</strong><span>pezzi nel drop</span></li>
                     <li><strong>7–14</strong><span>giorni di lavoro</span></li>
@@ -566,7 +565,7 @@ export function BleachwearsApp() {
                     {Array.from({ length: 24 }).map((_, index) => <span key={index} />)}
                   </div>
                   <p className={catalogSource === "live" ? "source-pill is-live" : "source-pill"}>
-                    <span aria-hidden="true" />{catalogSource === "live" ? "Catalogo live" : "Dati dimostrativi"}
+                    <span aria-hidden="true" />{catalogSource === "live" ? "Catalogo live" : "Catalogo di listino"}
                   </p>
                 </aside>
               </header>
@@ -598,7 +597,7 @@ export function BleachwearsApp() {
 
                   <div className="rail-block rail-note">
                     <span className="rail-title">Come funziona</span>
-                    <p>Ogni capo viene dipinto a mano dopo l’ordine. Nessun reprint, nessuna copia identica.</p>
+                    <p>Ogni capo viene dipinto a mano dopo l’ordine, mai prima.</p>
                   </div>
                 </aside>
 
@@ -662,8 +661,8 @@ export function BleachwearsApp() {
               ) : (
                 <div className="bento-card empty-catalog">
                   <span aria-hidden="true"><Icon name="sparkle" size={56} /></span>
-                  <h2>Il prossimo drop sta prendendo forma.</h2>
-                  <p>Torna presto oppure crea subito un capo nel Custom Lab.</p>
+                  <h2>Nessun capo in questa categoria, per ora.</h2>
+                  <p>Intanto puoi comporre il tuo nel Custom Lab.</p>
                   <button type="button" className="soft-button" onClick={() => navigate("lab")}>Apri il Custom Lab</button>
                 </div>
               )}
@@ -683,11 +682,11 @@ export function BleachwearsApp() {
               <div className="lab-heading-grid">
                 <article className="bento-card lab-heading-card">
                   <span className="section-kicker">BLEACHWEAR — Custom Lab</span>
-                  <h1 id="lab-title">Componilo come un gioco.</h1>
-                  <p>Scegli la base, il segno e la reazione. L’anteprima cambia con te, passo dopo passo.</p>
+                  <h1 id="lab-title">Componi il tuo capo.</h1>
+                  <p>Scegli la base, il colore e la reazione. L’anteprima si aggiorna a ogni scelta.</p>
                 </article>
                 <aside className="bento-card lab-facts-card">
-                  <div><strong>4</strong><span>scelte semplici</span></div>
+                  <div><strong>4</strong><span>passaggi</span></div>
                   <div><strong>49 €</strong><span>prezzo di partenza</span></div>
                 </aside>
               </div>
@@ -797,18 +796,14 @@ export function BleachwearsApp() {
                         </div>
                       </fieldset>
 
-                      <button type="button" className="catalog-link" onClick={() => setToast("Il catalogo PDF sarà collegato appena definitivo")}>
-                        <span><strong>Catalogo completo</strong><small>PDF in preparazione</small></span><span aria-hidden="true"><Icon name="arrowRight" size={16} /></span>
-                      </button>
-
                       <fieldset>
                         <legend>Oppure usa una tua immagine</legend>
                         <label className={design === "custom" ? "upload-card is-selected" : "upload-card"}>
                           <input type="file" accept=".png,.jpg,.jpeg,.webp,.heic,.heif,.pdf,image/heic,image/heif" onChange={handleUpload} />
                           <span className="upload-symbol" aria-hidden="true"><Icon name="plus" size={28} /></span>
-                          <span><strong>{customFileName || "Carica dalla galleria"}</strong><small>JPG, PNG, WEBP, HEIC o PDF · max 10 MB</small></span>
+                          <span><strong>{customFileName || "Carica un tuo file"}</strong><small>JPG, PNG, WEBP, HEIC o PDF · max 10 MB</small></span>
                         </label>
-                        <p className="field-helper">Il file resta sul dispositivo in questa versione dimostrativa.</p>
+                        <p className="field-helper">Il file resta sul tuo dispositivo e serve solo per l’anteprima.</p>
                       </fieldset>
                     </div>
                   )}
@@ -824,10 +819,6 @@ export function BleachwearsApp() {
                               <div><strong>{option.name}</strong><small>Effetto candeggina</small></div>
                             </button>
                           ))}
-                          <button type="button" className="reaction-tile is-disabled" disabled>
-                            <span className="reaction-dot acrylic-dot" aria-hidden="true" />
-                            <div><strong>Acrilico</strong><small>In arrivo</small></div>
-                          </button>
                         </div>
                       </fieldset>
 
@@ -859,7 +850,7 @@ export function BleachwearsApp() {
                         <div><span>Segno</span><strong>{design === "custom" ? customFileName || "File personale" : designs.find((item) => item.id === design)?.name}</strong><small>{placement === "front" ? "Fronte" : "Retro"} · misura {printScale}</small></div>
                         <div><span>Reazione</span><strong>{activeReaction.name}</strong><small>Lavorazione manuale</small></div>
                       </div>
-                      <div className="review-total"><span>Totale indicativo</span><strong>{money(labPrice)}</strong></div>
+                      <div className="review-total"><span>Totale</span><strong>{money(labPrice)}</strong></div>
                       <label className="confirmation-row">
                         <input type="checkbox" checked={confirmed} onChange={(event) => setConfirmed(event.target.checked)} />
                         <span>Ho controllato taglia e impostazioni.</span>
@@ -951,7 +942,7 @@ export function BleachwearsApp() {
             {cartItems.length === 0 ? (
               <div className="cart-empty">
                 <span className="cart-wordmark" aria-hidden="true">BLEACHWEAR</span>
-                <p>Inizia da un drop oppure crea qualcosa nel Custom Lab.</p>
+                <p>Scegli un capo dal drop o componilo nel Custom Lab.</p>
                 <button type="button" className="solid-action" onClick={() => closeCartAndNavigate("shop")}>Scopri il drop</button>
               </div>
             ) : (
@@ -968,7 +959,7 @@ export function BleachwearsApp() {
                 </ul>
                 <div className="cart-total"><span>Totale</span><strong>{money(cartItems.reduce((sum, item) => sum + item.price, 0))}</strong></div>
                 <button type="button" className="primary-wide-action" onClick={() => closeCartAndNavigate("checkout")}>Vai al checkout <Icon name="arrowRight" size={16} /></button>
-                <p className="cart-helper">Pagamento con carta al prossimo passaggio · spedizione tracciata in Italia.</p>
+                <p className="cart-helper">Pagamento e spedizione si scelgono al checkout.</p>
               </>
             )}
           </aside>
@@ -1031,11 +1022,11 @@ function SplashGame({ addToCart }: { addToCart: (item: NewCartItem) => void }) {
   return (
     <article className="splash-card" id="splash">
       <div className="splash-copy">
-        <span className="section-kicker">Mini game · acrilico</span>
+        <span className="section-kicker">Prova con l’acrilico</span>
         <h2>Colora tu. Lo dipingiamo noi.</h2>
         <p>
           Oltre alla candeggina lavoriamo l’acrilico a mano, goccia dopo goccia. Scegli un colore e tocca il capo:
-          ogni goccia aggiunge un euro e un colpo di pennello. A {SPLAT_GOAL} gocce il pezzo è pronto per il carrello.
+          ogni goccia aggiunge un euro al prezzo. A {SPLAT_GOAL} gocce il pezzo è pronto per il carrello.
         </p>
 
         <div className="splash-palette" role="group" aria-label="Scegli il colore acrilico">
@@ -1131,13 +1122,11 @@ function SplashGame({ addToCart }: { addToCart: (item: NewCartItem) => void }) {
 
 function BentoHome({
   navigate,
-  notify,
   addToCart,
   products,
   catalogSource,
 }: {
   navigate: (view: View) => void;
-  notify: (message: string) => void;
   addToCart: (item: NewCartItem) => void;
   products: Product[];
   catalogSource: CatalogSource;
@@ -1182,17 +1171,9 @@ function BentoHome({
     };
   }, []);
 
-  function handleNewsletter(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    notify("Modulo in anteprima: l’iscrizione sarà collegata nella prossima fase");
-    event.currentTarget.reset();
-  }
-
-  const socials: { name: string; handle: string; href?: string }[] = [
+  const socials = [
     { name: "Instagram", handle: "@bleach_wears", href: INSTAGRAM_PROFILE },
     { name: "TikTok", handle: "@bleach_wears", href: TIKTOK_PROFILE },
-    { name: "WhatsApp", handle: "Parla con noi" },
-    { name: "Email", handle: "Scrivici" },
   ];
 
   return (
@@ -1213,12 +1194,12 @@ function BentoHome({
               <span className="is-eq">= 1/1</span>
             </h1>
             <p className="poster-lead">
-              Candeggina o acrilico, sempre a mano. Nessuna serie, nessuna stampa ripetibile:
-              si parte dalla stessa idea e si finisce con un pezzo che esiste solo lì.
+              Candeggina o acrilico, sempre a mano. Nessuna serie, nessun reprint:
+              si parte dalla stessa idea e ogni pezzo esce diverso.
             </p>
             <div className="poster-actions">
               <button type="button" className="poster-cta" onClick={() => navigate("shop")}>Guarda il drop <Icon name="arrowRight" size={16} /></button>
-              <button type="button" className="poster-cta is-ghost" onClick={() => navigate("lab")}>Fai il tuo pezzo</button>
+              <button type="button" className="poster-cta is-ghost" onClick={() => navigate("lab")}>Componi il tuo capo</button>
             </div>
           </div>
           <div className="poster-art">
@@ -1242,33 +1223,27 @@ function BentoHome({
         <SplashGame addToCart={addToCart} />
 
         <article className="bento-card social-card">
-          <div className="card-heading-row"><div><span className="section-kicker">Link hub</span><h2>Troviamoci.</h2></div><span className="availability-pill">Seguici</span></div>
+          <div className="card-heading-row"><div><span className="section-kicker">Dove trovarci</span><h2>Troviamoci.</h2></div><span className="availability-pill">Seguici</span></div>
           <div className="social-grid">
-            {socials.map((social) =>
-              social.href ? (
-                <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer">
-                  <span><strong>{social.name}</strong><small>{social.handle}</small></span><span aria-hidden="true">↗</span>
-                </a>
-              ) : (
-                <button key={social.name} type="button" onClick={() => notify(`${social.name} non è ancora collegato`)}>
-                  <span><strong>{social.name}</strong><small>{social.handle}</small></span><span aria-hidden="true"><Icon name="arrowRight" size={16} /></span>
-                </button>
-              ),
-            )}
+            {socials.map((social) => (
+              <a key={social.name} href={social.href} target="_blank" rel="noopener noreferrer">
+                <span><strong>{social.name}</strong><small>{social.handle}</small></span><span aria-hidden="true">↗</span>
+              </a>
+            ))}
           </div>
         </article>
 
         <button type="button" className="lab-teaser-card" onClick={() => navigate("lab")}>
           <span className="section-kicker">Custom Lab</span>
-          <strong>Componilo come un gioco.</strong>
+          <strong>Base, colore, segno: lo componi tu.</strong>
           <span className="lab-mini-grid" aria-hidden="true"><i /><i /><i /><i /></span>
           <span className="round-arrow" aria-hidden="true"><Icon name="arrowRight" size={18} /></span>
         </button>
 
         <article className="bento-card drop-preview-card">
           <div className="card-heading-row">
-            <div><span className="section-kicker">Sul banco</span><h2>Pronti adesso.</h2></div>
-            <span className={catalogSource === "live" ? "source-pill is-live" : "source-pill"}>{catalogSource === "live" ? "Live" : "Preview"}</span>
+            <div><span className="section-kicker">Sul banco</span><h2>I capi del drop.</h2></div>
+            <span className={catalogSource === "live" ? "source-pill is-live" : "source-pill"}>{catalogSource === "live" ? "Catalogo live" : "Catalogo di listino"}</span>
           </div>
           <div className="shelf-list">
             {products.length ? products.map((product) => (
@@ -1277,7 +1252,7 @@ function BentoHome({
                 <span className="shelf-name"><strong>{product.name}</strong><small>{product.kind}</small></span>
                 <b className="shelf-price">{money(product.price)}</b>
               </div>
-            )) : <p>Il prossimo drop sta prendendo forma.</p>}
+            )            ) : <p>Nessun capo disponibile, per ora.</p>}
           </div>
           <button type="button" className="soft-button" onClick={() => navigate("shop")}>Vedi tutto il drop <Icon name="arrowRight" size={16} /></button>
         </article>
@@ -1294,8 +1269,8 @@ function BentoHome({
           </div>
 
           <p className="insta-intro">
-            Nasce tra amici, in direct: un tema, una base, una taglia. Il resto lo fa la candeggina.
-            Qui sotto due reel e cinque lavori, presi dal profilo così come sono usciti dalle mani.
+            Nasce tra amici, in chat: un tema, una base, una taglia. Il resto lo fa la candeggina.
+            Qui sotto due reel e cinque lavori, così come sono usciti dal profilo.
           </p>
 
           <div className="insta-reels">
@@ -1357,7 +1332,7 @@ function BentoHome({
 
         <article className="bento-card process-card">
           <span className="section-kicker">Come funziona</span>
-          <h2>Dal niente al capo.</h2>
+          <h2>Come nasce un capo.</h2>
           <ol>
             <li><span>1</span><div><strong>Base</strong><small>T-shirt o felpa</small></div></li>
             <li><span>2</span><div><strong>Segno</strong><small>Archivio o tuo file</small></div></li>
@@ -1371,14 +1346,6 @@ function BentoHome({
           <div><span>Unico</span><span>Locale</span><span>Lento</span></div>
         </article>
 
-        <article className="bento-card newsletter-card">
-          <div><span className="section-kicker">Drop alert</span><h2>Quando esce roba nuova.</h2><p>Niente calendario. Scriviamo solo quando c’è un capo nuovo o uno slot libero nel lab.</p></div>
-          <form onSubmit={handleNewsletter}>
-            <label htmlFor="email">La tua email</label>
-            <div><input id="email" type="email" required placeholder="nome@email.it" /><button type="submit" aria-label="Iscriviti alla lista"><Icon name="arrowRight" size={16} /></button></div>
-            <small>Funzione in anteprima, nessun dato viene salvato.</small>
-          </form>
-        </article>
       </div>
     </section>
   );

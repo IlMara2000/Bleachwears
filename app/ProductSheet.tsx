@@ -104,8 +104,8 @@ export function ProductSheet({
             <span className="sheet-price">{money(product.price)}</span>
           </div>
           <p className="sheet-lead">
-            {product.kind} dipinta a mano con acrilico. Parte da un disegno e finisce diversa da ogni altra:
-            nessuna stampa, nessun reprint, nessuna copia identica.
+            {product.kind} · {product.technique ?? "Acrilico a mano"}. Ogni pezzo parte da un disegno e finisce
+            diverso da ogni altro: nessuna stampa, nessun reprint.
           </p>
 
           <dl className="sheet-specs">
